@@ -1,5 +1,5 @@
 #include "../NCLGL/window.h"
-#include "../Blank Project/Renderer.h"
+#include "Renderer.h"
 
 int main()	{
 	Window w("My First OpenGL Triangle!", 1280, 720, false);
@@ -10,6 +10,8 @@ int main()	{
 	
 	Renderer renderer(w);
 	if(!renderer.HasInitialised()) {
+		std::cout << "Renderer failed to initialize!\n";
+		system("pause");
 		return -1;
 	}
 

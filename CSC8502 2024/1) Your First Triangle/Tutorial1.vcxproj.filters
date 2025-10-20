@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="colourFragment.glsl" />
+    <None Include="basicVertex.glsl" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="renderer.h">
