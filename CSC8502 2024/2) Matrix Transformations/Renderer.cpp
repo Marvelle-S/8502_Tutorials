@@ -3,6 +3,7 @@
 Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     triangle = Mesh::GenerateTriangle();
     matrixShader = new Shader("MatrixVertex.glsl", "colourFragment.glsl");
+    camera = new Camera;
 
     if (!matrixShader->LoadSuccess()) {
         return;
@@ -21,6 +22,12 @@ void Renderer::SwitchToPerspective() {
     projMatrix = Matrix4::Perspective(1.0f, 10000.0f,
         (float)width / (float)height, 45.0f);
 }
+
+void Renderer::UpdateScene(float dt) {
+    camera->UpdateCamera(dt);
+    viewMatrix = camera->BuildViewMatrix();
+}
+
 
 void Renderer::SwitchToOrthographic() {
     projMatrix = Matrix4::Orthographic(-1.0f, 10000.0f,

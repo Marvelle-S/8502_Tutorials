@@ -2,13 +2,14 @@
 #include "Renderer.h"
 
 int main() {
-	Window w("Vertex Transformation!", 800, 600, false);
+	Window w("Vertex Transformation!", 1920, 1080, false);
 	if (!w.HasInitialised()) {
 		return -1;
 	}
 
 	Renderer renderer(w);
 	if (!renderer.HasInitialised()) {
+		
 		return -1;
 	}
 
@@ -46,8 +47,15 @@ int main() {
 		renderer.SetRotation(rotation);
 		renderer.SetScale(scale);
 		renderer.SetPosition(position);
+		// renderer.RenderScene();
+		
+
+		float dt = w.GetTimer()->GetTimeDeltaSeconds();
+		renderer.UpdateScene(dt);
 		renderer.RenderScene();
+
 		renderer.SwapBuffers();
+		
 	}
 
 	return 0;
