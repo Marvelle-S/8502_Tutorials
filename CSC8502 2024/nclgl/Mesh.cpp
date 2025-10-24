@@ -53,6 +53,11 @@ Mesh* Mesh::GenerateTriangle() {
 	Mesh * m = new Mesh();
 	m -> numVertices = 3;
 	
+	m->textureCoords = new Vector2[m->numVertices];
+	m -> textureCoords[0] = Vector2(0.5f, 0.0f);
+	m -> textureCoords[1] = Vector2(1.0f, 1.0f);
+	m -> textureCoords[2] = Vector2(0.0f, 1.0f);
+
 	m -> vertices = new Vector3[m->numVertices];
 	m -> vertices[0] = Vector3(0.0f, 0.5f, 0.0f);
 	m -> vertices[1] = Vector3(0.5f, -0.5f, 0.0f);
@@ -62,7 +67,7 @@ Mesh* Mesh::GenerateTriangle() {
 	m -> colours[0] = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 	m -> colours[1] = Vector4(0.0f, 1.0f, 0.0f, 1.0f);
 	m -> colours[2] = Vector4(0.0f, 0.0f, 1.0f, 1.0f);
-	
+
 	m -> BufferData();
 	return m;
 	
