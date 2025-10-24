@@ -56,6 +56,8 @@ public:
 
 	static Mesh* GenerateTriangle();
 
+	static Mesh* GenerateQuad();
+
 	unsigned int GetTriCount() const {
 		int primCount = indices ? numIndices : numVertices;
 		return primCount / 3;
