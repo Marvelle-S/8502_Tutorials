@@ -11,6 +11,9 @@ int main()	{
 	if(!renderer.HasInitialised()) {		//This shouldn't happen!
 		return -1;
 	}
+	glEnable(GL_DEPTH_TEST);
+	glDepthFunc(GL_LEQUAL); // Typical depth test
+
 
 	while(w.UpdateWindow() && !Window::GetKeyboard()->KeyDown(KEYBOARD_ESCAPE)){				//And enter a while loop that renders the scene
 		if(Window::GetKeyboard()->KeyTriggered(KEYBOARD_1)) {
@@ -38,6 +41,8 @@ int main()	{
 		if (Window::GetKeyboard()->KeyDown(KEYBOARD_F5)) {
 			Shader::ReloadAllShaders();
 		}
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
 	}
 
 	return 0;
