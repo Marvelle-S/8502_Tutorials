@@ -35,6 +35,10 @@
     <ClCompile Include="SceneNode.cpp" />
     <ClCompile Include="CubeRobot.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="Frustum.cpp">
+      <Filter>Maths</Filter>
+    </ClCompile>
+    <ClCompile Include="Plane.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="common.h" />
@@ -81,6 +85,10 @@
     <ClInclude Include="SceneNode.h" />
     <ClInclude Include="CubeRobot.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Frustum.h">
+      <Filter>Maths</Filter>
+    </ClInclude>
+    <ClInclude Include="Plane.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="GLAD">
