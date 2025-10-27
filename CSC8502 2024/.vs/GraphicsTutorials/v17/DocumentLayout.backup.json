@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\tutorial8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\tutorial8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\tutorial8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\tutorial8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,7 +30,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "tutorial8.cpp",
               "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\tutorial8.cpp",
               "RelativeDocumentMoniker": "8) Index Buffers\\tutorial8.cpp",
@@ -43,7 +43,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Renderer.h",
               "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.h",
               "RelativeDocumentMoniker": "8) Index Buffers\\Renderer.h",
@@ -56,13 +56,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Renderer.cpp",
               "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.cpp",
               "RelativeDocumentMoniker": "8) Index Buffers\\Renderer.cpp",
               "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.cpp",
               "RelativeToolTip": "8) Index Buffers\\Renderer.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAzAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-10-27T15:55:56.757Z",
               "EditorCaption": ""

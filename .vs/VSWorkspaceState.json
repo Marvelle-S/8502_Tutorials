@@ -1,7 +1,11 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\CSC8502 2024",
+    "\\CSC8502 2024\\6) Scene Graph",
+    "\\CSC8502 2024\\7) Scene Management",
+    "\\CSC8502 2024\\8) Index Buffers",
+    "\\CSC8502 2024\\Textures"
   ],
-  "SelectedNode": "\\GraphicsTutorials.sln",
   "PreviewInSolutionExplorer": false
 }
