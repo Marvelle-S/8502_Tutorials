@@ -39,6 +39,7 @@
       <Filter>Maths</Filter>
     </ClCompile>
     <ClCompile Include="Plane.cpp" />
+    <ClCompile Include="HeightMap.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="common.h" />
@@ -89,6 +90,7 @@
       <Filter>Maths</Filter>
     </ClInclude>
     <ClInclude Include="Plane.h" />
+    <ClInclude Include="HeightMap.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="GLAD">
