@@ -1,5 +1,7 @@
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Third Party\glad\glad.c;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\glad.obj
+C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Camera.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Camera.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\ComputeShader.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\ComputeShader.obj
+C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\CubeRobot.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\CubeRobot.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\GameTimer.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\GameTimer.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Keyboard.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Keyboard.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Matrix2.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Matrix2.obj
@@ -11,5 +13,6 @@ C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\MeshMaterial.cp
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Mouse.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Mouse.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\OGLRenderer.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\OGLRenderer.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Quaternion.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Quaternion.obj
+C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\SceneNode.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\SceneNode.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Shader.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Shader.obj
 C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Window.cpp;C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\nclgl\Win32\Debug\Window.obj
