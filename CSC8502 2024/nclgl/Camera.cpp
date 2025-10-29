@@ -16,7 +16,7 @@ void Camera::UpdateCamera(float dt) {
     if (yaw > 360.0f) yaw -= 360.0f;
 
     // Movement speed (30 units/sec)
-    float speed = 30.0f * dt;
+    float speed = 30.0f * dt *12.0;
 
     Matrix4 rotation = Matrix4::Rotation(yaw, Vector3(0, 1, 0));
 
