@@ -35,6 +35,7 @@ MeshMaterial::MeshMaterial(const std::string& filename) {
 		string name;
 		int count;
 
+		file.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 		std::getline(file, name);
 		file >> count;
 

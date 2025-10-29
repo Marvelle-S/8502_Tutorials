@@ -3,16 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\MeshMaterial.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\MeshMaterial.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\HeightMap.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\HeightMap.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\tutorial8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5844D912-7DC1-4A49-9F98-F7FE1C053563}|8) Index Buffers\\Tutorial8.vcxproj|solutionrelative:8) Index Buffers\\tutorial8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Tutorial9.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|solutionrelative:9) Skeletal Animation\\Tutorial9.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\SkinningVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|solutionrelative:9) Skeletal Animation\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|solutionrelative:9) Skeletal Animation\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Mesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,41 +50,106 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "tutorial8.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\tutorial8.cpp",
-              "RelativeDocumentMoniker": "8) Index Buffers\\tutorial8.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\tutorial8.cpp",
-              "RelativeToolTip": "8) Index Buffers\\tutorial8.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "HeightMap.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\HeightMap.cpp",
+              "RelativeDocumentMoniker": "nclgl\\HeightMap.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\HeightMap.cpp",
+              "RelativeToolTip": "nclgl\\HeightMap.cpp",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAhwA0AAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-27T15:02:07.146Z",
+              "WhenOpened": "2025-10-29T11:59:39.078Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Renderer.h",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.h",
-              "RelativeDocumentMoniker": "8) Index Buffers\\Renderer.h",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.h",
-              "RelativeToolTip": "8) Index Buffers\\Renderer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "Mesh.h",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.h",
+              "RelativeDocumentMoniker": "nclgl\\Mesh.h",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.h",
+              "RelativeToolTip": "nclgl\\Mesh.h",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEEAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-10-27T15:55:57.582Z",
+              "WhenOpened": "2025-10-29T11:51:46.256Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.cpp",
-              "RelativeDocumentMoniker": "8) Index Buffers\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\8) Index Buffers\\Renderer.cpp",
-              "RelativeToolTip": "8) Index Buffers\\Renderer.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA6AAAAAAAAAA==",
+              "Title": "MeshMaterial.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\MeshMaterial.cpp",
+              "RelativeDocumentMoniker": "nclgl\\MeshMaterial.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\MeshMaterial.cpp",
+              "RelativeToolTip": "nclgl\\MeshMaterial.cpp",
+              "ViewState": "AgIAAAYAAAAAAAAAAADwvzcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-10-27T15:55:56.757Z",
+              "WhenOpened": "2025-10-29T11:35:53.276Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Camera.h",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.h",
+              "RelativeDocumentMoniker": "nclgl\\Camera.h",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.h",
+              "RelativeToolTip": "nclgl\\Camera.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-10-29T11:29:30.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Tutorial9.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Tutorial9.cpp",
+              "RelativeDocumentMoniker": "9) Skeletal Animation\\Tutorial9.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Tutorial9.cpp",
+              "RelativeToolTip": "9) Skeletal Animation\\Tutorial9.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-10-29T11:07:04.314Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SkinningVertex.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl",
+              "RelativeDocumentMoniker": "Shaders\\SkinningVertex.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl",
+              "RelativeToolTip": "Shaders\\SkinningVertex.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-10-29T11:17:42.988Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Renderer.h",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.h",
+              "RelativeDocumentMoniker": "9) Skeletal Animation\\Renderer.h",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.h",
+              "RelativeToolTip": "9) Skeletal Animation\\Renderer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-10-29T11:07:36.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Renderer.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.cpp",
+              "RelativeDocumentMoniker": "9) Skeletal Animation\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.cpp",
+              "RelativeToolTip": "9) Skeletal Animation\\Renderer.cpp",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-10-29T11:07:28.398Z",
               "EditorCaption": ""
             }
           ]

@@ -33,8 +33,8 @@ HeightMap::HeightMap(const std::string& name) {
     int i = 0;
     for (int z = 0; z < iHeight - 1; ++z) {
         for (int x = 0; x < iWidth - 1; ++x) {
-            int a = (z * iWidth) + x;
-            int b = (z * iWidth) + (x + 1);
+            int a = (z * (iWidth)) + x;
+            int b = (z * (iWidth)) + (x + 1);
             int c = ((z + 1) * iWidth) + (x + 1);
             int d = ((z + 1) * iWidth) + x;
 
