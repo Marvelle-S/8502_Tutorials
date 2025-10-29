@@ -91,6 +91,7 @@
     </ClInclude>
     <ClInclude Include="Plane.h" />
     <ClInclude Include="HeightMap.h" />
+    <ClInclude Include="Light.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="GLAD">
