@@ -1,6 +1,5 @@
 #pragma once
-
-#include " ../ nclgl / OGLRenderer .h"
+#include "../nclgl/OGLRenderer.h"
 
 class Camera;
 class Mesh;
@@ -27,8 +26,8 @@ protected:
     Shader* sceneShader;
     Shader* shadowShader;
 
-    vector < Mesh* > sceneMeshes;
-    vector < Matrix4 > sceneTransforms;
+    vector<Mesh*> sceneMeshes;
+    vector<Matrix4> sceneTransforms;
 
     Camera* camera;
     Light* light;

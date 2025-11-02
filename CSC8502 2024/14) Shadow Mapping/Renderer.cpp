@@ -1,34 +1,31 @@
-# include " Renderer .h"
+#include "Renderer.h"
+#include "../nclgl/Light.h"
+#include "../nclgl/Camera.h"
 
-
-# include " ../../ nclgl / Light .h"
-# include " ../../ nclgl / Camera .h"
-
-# define SHADOWSIZE 2048
+#define SHADOWSIZE 2048
 
 Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
-    camera = new Camera(-30.0 f, 315.0 f, Vector3(-8.0 f, 5.0 f, 8.0 f));
-    light = new Light(Vector3(-20.0 f, 10.0 f, -20.0 f),
-        Vector4(1, 1, 1, 1), 250.0 f);
-    sceneShader = new Shader(" shadowscenevert . glsl ",
-        " shadowscenefrag . glsl ");
-    shadowShader = new Shader(" shadowVert . glsl ", " shadowFrag . glsl ");
+    camera = new Camera(-30.0f, 315.0f, Vector3(-8.0f, 5.0f, 8.0f));
+    light = new Light(Vector3(-20.0f, 10.0f, -20.0f), Vector4(1, 1, 1, 1), 250.0f);
 
-    if (!sceneShader - > LoadSuccess() || !shadowShader - > LoadSuccess()) {
+    sceneShader = new Shader("shadowscenevert.glsl", "shadowscenefrag.glsl");
+    shadowShader = new Shader("shadowVert.glsl", "shadowFrag.glsl");
+
+    if (!sceneShader->LoadSuccess() || !shadowShader->LoadSuccess()) {
         return;
     }
 
+    // ---- Create Shadow Depth Texture ----
     glGenTextures(1, &shadowTex);
     glBindTexture(GL_TEXTURE_2D, shadowTex);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-
     glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT,
         SHADOWSIZE, SHADOWSIZE, 0, GL_DEPTH_COMPONENT, GL_FLOAT, NULL);
-
     glBindTexture(GL_TEXTURE_2D, 0);
 
+    // ---- Create FBO for Shadow Map ----
     glGenFramebuffers(1, &shadowFBO);
     glBindFramebuffer(GL_FRAMEBUFFER, shadowFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
@@ -36,27 +33,30 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     glDrawBuffer(GL_NONE);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
+    // ---- Scene Setup ----
     sceneMeshes.emplace_back(Mesh::GenerateQuad());
-    sceneMeshes.emplace_back(Mesh::LoadFromMeshFile(" Sphere .msh "));
-    sceneMeshes.emplace_back(Mesh::LoadFromMeshFile(" Cylinder .msh "));
-    sceneMeshes.emplace_back(Mesh::LoadFromMeshFile(" Cone .msh "));
+    sceneMeshes.emplace_back(Mesh::LoadFromMeshFile("Sphere.msh"));
+    sceneMeshes.emplace_back(Mesh::LoadFromMeshFile("Cylinder.msh"));
+    sceneMeshes.emplace_back(Mesh::LoadFromMeshFile("Cone.msh"));
 
-    sceneDiffuse = SOIL_load_OGL_texture(TEXTUREDIR " Barren Reds .JPG ",
+    sceneDiffuse = SOIL_load_OGL_texture(TEXTUREDIR "Barren Reds.JPG",
         SOIL_LOAD_AUTO, SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
-    sceneBump = SOIL_load_OGL_texture(TEXTUREDIR " Barren RedsDOT3 .JPG ",
+    sceneBump = SOIL_load_OGL_texture(TEXTUREDIR "Barren RedsDOT3.JPG",
         SOIL_LOAD_AUTO, SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
     SetTextureRepeating(sceneDiffuse, true);
     SetTextureRepeating(sceneBump, true);
+
     glEnable(GL_DEPTH_TEST);
 
     sceneTransforms.resize(4);
     sceneTransforms[0] = Matrix4::Rotation(90, Vector3(1, 0, 0)) *
         Matrix4::Scale(Vector3(10, 10, 1));
-    sceneTime = 0.0 f;
+
+    sceneTime = 0.0f;
     init = true;
 }
 
-Renderer ::~Renderer(void) {
+Renderer::~Renderer(void) {
     glDeleteTextures(1, &shadowTex);
     glDeleteFramebuffers(1, &shadowFBO);
 
@@ -70,11 +70,11 @@ Renderer ::~Renderer(void) {
 }
 
 void Renderer::UpdateScene(float dt) {
-    camera - > UpdateCamera(dt);
+    camera->UpdateCamera(dt);
     sceneTime += dt;
 
-    for (int i = 1; i < 4; ++i) { // skip the floor !
-        Vector3 t = Vector3(-10 + (5 * i), 2.0 f + sin(sceneTime * i), 0);
+    for (int i = 1; i < 4; ++i) {
+        Vector3 t = Vector3(-10 + (5 * i), 2.0f + sin(sceneTime * i), 0);
         sceneTransforms[i] = Matrix4::Translation(t) *
             Matrix4::Rotation(sceneTime * 10 * i, Vector3(1, 0, 0));
     }
@@ -88,46 +88,39 @@ void Renderer::RenderScene() {
 
 void Renderer::DrawShadowScene() {
     glBindFramebuffer(GL_FRAMEBUFFER, shadowFBO);
-
     glClear(GL_DEPTH_BUFFER_BIT);
     glViewport(0, 0, SHADOWSIZE, SHADOWSIZE);
     glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
 
     BindShader(shadowShader);
-
-    viewMatrix = Matrix4::BuildViewMatrix(
-        light - > GetPosition(), Vector3(0, 0, 0));
+    viewMatrix = Matrix4::BuildViewMatrix(light->GetPosition(), Vector3(0, 0, 0));
     projMatrix = Matrix4::Perspective(1, 100, 1, 45);
-    shadowMatrix = projMatrix * viewMatrix; // used later
+    shadowMatrix = projMatrix * viewMatrix;
 
     for (int i = 0; i < 4; ++i) {
         modelMatrix = sceneTransforms[i];
         UpdateShaderMatrices();
-        sceneMeshes[i] - > Draw();
+        sceneMeshes[i]->Draw();
     }
 
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     glViewport(0, 0, width, height);
-
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void Renderer::DrawMainScene() {
     BindShader(sceneShader);
     SetShaderLight(*light);
-    viewMatrix = camera - > BuildViewMatrix();
-    projMatrix = Matrix4::Perspective(1.0 f, 15000.0 f,
-        (float)width / (float)height, 45.0 f);
 
-    glUniform1i(glGetUniformLocation(sceneShader - > GetProgram(),
-        " diffuseTex "), 0);
-    glUniform1i(glGetUniformLocation(sceneShader - > GetProgram(),
-        " bumpTex "), 1);
-    glUniform1i(glGetUniformLocation(sceneShader - > GetProgram(),
-        " shadowTex "), 2);
+    viewMatrix = camera->BuildViewMatrix();
+    projMatrix = Matrix4::Perspective(1.0f, 15000.0f,
+        (float)width / (float)height, 45.0f);
 
-    glUniform3fv(glGetUniformLocation(sceneShader - > GetProgram(),
-        " cameraPos "), 1, (float*)&camera - > GetPosition());
+    glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "diffuseTex"), 0);
+    glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "bumpTex"), 1);
+    glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "shadowTex"), 2);
+    glUniform3fv(glGetUniformLocation(sceneShader->GetProgram(), "cameraPos"),
+        1, (float*)&camera->GetPosition());
 
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, sceneDiffuse);
@@ -141,6 +134,6 @@ void Renderer::DrawMainScene() {
     for (int i = 0; i < 4; ++i) {
         modelMatrix = sceneTransforms[i];
         UpdateShaderMatrices();
-        sceneMeshes[i] - > Draw();
+        sceneMeshes[i]->Draw();
     }
 }
