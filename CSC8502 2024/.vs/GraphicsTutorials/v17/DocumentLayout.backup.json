@@ -1,34 +1,66 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
+  "WorkspaceRootPath": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5E5378FE-275C-4B32-935D-22E7A4AD5AA3}|14) Shadow Mapping\\tutorial14.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5E5378FE-275C-4B32-935D-22E7A4AD5AA3}|14) Shadow Mapping\\tutorial14.vcxproj|solutionrelative:14) Shadow Mapping\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{55C75BC7-89C2-4B38-8118-CF8C26426E7A}|15) Deferred Shading\\Tutorial15.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{55C75BC7-89C2-4B38-8118-CF8C26426E7A}|15) Deferred Shading\\Tutorial15.vcxproj|solutionrelative:15) Deferred Shading\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowscenefrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\shadowscenefrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowscenevert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\shadowscenevert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{55C75BC7-89C2-4B38-8118-CF8C26426E7A}|15) Deferred Shading\\Tutorial15.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{55C75BC7-89C2-4B38-8118-CF8C26426E7A}|15) Deferred Shading\\Tutorial15.vcxproj|solutionrelative:15) Deferred Shading\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\shadowFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Third Party\\glad\\glad.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:Third Party\\glad\\glad.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowVert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineVert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\combineVert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\combineFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\pointLightFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\pointLightFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\pointLightvert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\pointLightvert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bufferFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\bufferFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bumpVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\bumpVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bumpFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\bumpFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Shader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Shader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowVert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\shadowVert.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5E5378FE-275C-4B32-935D-22E7A4AD5AA3}|14) Shadow Mapping\\tutorial14.vcxproj|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5E5378FE-275C-4B32-935D-22E7A4AD5AA3}|14) Shadow Mapping\\tutorial14.vcxproj|solutionrelative:14) Shadow Mapping\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\shadowFrag.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5E5378FE-275C-4B32-935D-22E7A4AD5AA3}|14) Shadow Mapping\\tutorial14.vcxproj|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\tutorial14.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5E5378FE-275C-4B32-935D-22E7A4AD5AA3}|14) Shadow Mapping\\tutorial14.vcxproj|solutionrelative:14) Shadow Mapping\\tutorial14.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,15 +70,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 14,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
@@ -54,93 +86,192 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Mesh.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.cpp",
+              "RelativeDocumentMoniker": "nclgl\\Mesh.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.cpp",
+              "RelativeToolTip": "nclgl\\Mesh.cpp",
+              "ViewState": "AgIAALIBAAAAAAAAAAAAAMwBAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-03T14:39:46.866Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "glad.c",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Third Party\\glad\\glad.c",
+              "RelativeDocumentMoniker": "Third Party\\glad\\glad.c",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Third Party\\glad\\glad.c",
+              "RelativeToolTip": "Third Party\\glad\\glad.c",
+              "ViewState": "AgIAABQWAAAAAAAAAAArwCoWAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-11-03T14:39:15.468Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Renderer.h",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\Renderer.h",
-              "RelativeDocumentMoniker": "14) Shadow Mapping\\Renderer.h",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\Renderer.h",
-              "RelativeToolTip": "14) Shadow Mapping\\Renderer.h",
+              "Title": "combineFrag.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFrag.glsl",
+              "RelativeDocumentMoniker": "Shaders\\combineFrag.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFrag.glsl",
+              "RelativeToolTip": "Shaders\\combineFrag.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T14:36:39.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "combineVert.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineVert.glsl",
+              "RelativeDocumentMoniker": "Shaders\\combineVert.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineVert.glsl",
+              "RelativeToolTip": "Shaders\\combineVert.glsl",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T14:36:38.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Renderer.h",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Renderer.h",
+              "RelativeDocumentMoniker": "15) Deferred Shading\\Renderer.h",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Renderer.h",
+              "RelativeToolTip": "15) Deferred Shading\\Renderer.h",
+              "ViewState": "AgIAABEAAAAAAAAAAAArwCgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-02T20:41:20.61Z",
+              "WhenOpened": "2025-11-03T14:35:19.929Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "pointLightvert.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\pointLightvert.glsl",
+              "RelativeDocumentMoniker": "Shaders\\pointLightvert.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\pointLightvert.glsl",
+              "RelativeToolTip": "Shaders\\pointLightvert.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T13:50:47.853Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "pointLightFrag.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\pointLightFrag.glsl",
+              "RelativeDocumentMoniker": "Shaders\\pointLightFrag.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\pointLightFrag.glsl",
+              "RelativeToolTip": "Shaders\\pointLightFrag.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T13:50:47.175Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "bumpFragment.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bumpFragment.glsl",
+              "RelativeDocumentMoniker": "Shaders\\bumpFragment.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bumpFragment.glsl",
+              "RelativeToolTip": "Shaders\\bumpFragment.glsl",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACQAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T13:42:43.316Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "bumpVertex.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bumpVertex.glsl",
+              "RelativeDocumentMoniker": "Shaders\\bumpVertex.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bumpVertex.glsl",
+              "RelativeToolTip": "Shaders\\bumpVertex.glsl",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T13:40:42.993Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Shader.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Shader.cpp",
+              "RelativeDocumentMoniker": "nclgl\\Shader.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Shader.cpp",
+              "RelativeToolTip": "nclgl\\Shader.cpp",
+              "ViewState": "AgIAAEUAAAAAAAAAAAApwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-03T13:38:00.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "bufferFragment.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bufferFragment.glsl",
+              "RelativeDocumentMoniker": "Shaders\\bufferFragment.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\bufferFragment.glsl",
+              "RelativeToolTip": "Shaders\\bufferFragment.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-03T13:34:18.093Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\Renderer.cpp",
-              "RelativeDocumentMoniker": "14) Shadow Mapping\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\Renderer.cpp",
-              "RelativeToolTip": "14) Shadow Mapping\\Renderer.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Renderer.cpp",
+              "RelativeDocumentMoniker": "15) Deferred Shading\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Renderer.cpp",
+              "RelativeToolTip": "15) Deferred Shading\\Renderer.cpp",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAAAMoAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-02T20:40:59.851Z",
+              "WhenOpened": "2025-11-03T13:15:07.121Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 14,
+              "Title": "Camera.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp",
+              "RelativeDocumentMoniker": "nclgl\\Camera.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp",
+              "RelativeToolTip": "nclgl\\Camera.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-02T20:59:33.35Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
               "Title": "shadowFrag.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowFrag.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowFrag.glsl",
               "RelativeDocumentMoniker": "Shaders\\shadowFrag.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowFrag.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowFrag.glsl",
               "RelativeToolTip": "Shaders\\shadowFrag.glsl",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-02T20:39:34.003Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-02T20:39:34.003Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 12,
               "Title": "shadowVert.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowVert.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowVert.glsl",
               "RelativeDocumentMoniker": "Shaders\\shadowVert.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowVert.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowVert.glsl",
               "RelativeToolTip": "Shaders\\shadowVert.glsl",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-02T20:39:31.925Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "shadowscenefrag.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowscenefrag.glsl",
-              "RelativeDocumentMoniker": "Shaders\\shadowscenefrag.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowscenefrag.glsl",
-              "RelativeToolTip": "Shaders\\shadowscenefrag.glsl",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-02T20:39:21.807Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "shadowscenevert.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowscenevert.glsl",
-              "RelativeDocumentMoniker": "Shaders\\shadowscenevert.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\shadowscenevert.glsl",
-              "RelativeToolTip": "Shaders\\shadowscenevert.glsl",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAowC0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-02T20:39:00.145Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "tutorial14.cpp",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\tutorial14.cpp",
-              "RelativeDocumentMoniker": "14) Shadow Mapping\\tutorial14.cpp",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\14) Shadow Mapping\\tutorial14.cpp",
-              "RelativeToolTip": "14) Shadow Mapping\\tutorial14.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-01T19:52:39.781Z"
+              "WhenOpened": "2025-11-02T20:39:31.925Z"
             }
           ]
         }

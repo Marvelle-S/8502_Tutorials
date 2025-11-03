@@ -25,26 +25,23 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     camera = new Camera(-45.0f, 0.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
 
     pointLights = new Light[LIGHT_NUM];
-
     for (int i = 0; i < LIGHT_NUM; ++i) {
         Light& l = pointLights[i];
-        l.SetPosition(Vector3(rand() % (int)heightmapSize.x, 150.0f, rand() % (int)heightmapSize.z));
+        l.SetPosition(Vector3(rand() % (int)heightmapSize.x,
+            150.0f,
+            rand() % (int)heightmapSize.z));
+
         l.SetColour(Vector4(0.5f + (float)(rand() / (float)RAND_MAX),
-                0.5f + (float)(rand() / (float)RAND_MAX),
-                0.5f + (float)(rand() / (float)RAND_MAX), 1));
+            0.5f + (float)(rand() / (float)RAND_MAX),
+            0.5f + (float)(rand() / (float)RAND_MAX),
+            1));
         l.SetRadius(250.0f + (rand() % 250));
     }
 
     sceneShader = new Shader("BumpVertex.glsl", "bufferFragment.glsl");
-    pointlightShader = new Shader("pointLightvert.glsl", "pointLightFrag.glsl");
-    combineShader = new Shader("combineVert.glsl", "combineFrag.glsl");
+    pointlightShader = new Shader("pointlightvert.glsl", "pointlightfrag.glsl");
+    combineShader = new Shader("combinevert.glsl", "combinefrag.glsl");
 
-    if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() || !combineShader->LoadSuccess()) {
-        return;
-    }
-    if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() || !combineShader->LoadSuccess()) {
-        return;
-    }
     if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() || !combineShader->LoadSuccess()) {
         return;
     }
@@ -52,29 +49,37 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     glGenFramebuffers(1, &bufferFBO);
     glGenFramebuffers(1, &pointLightFBO);
 
-    GLenum buffers[2] = { GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1 };
+    GLenum buffers[2] = {
+        GL_COLOR_ATTACHMENT0,
+        GL_COLOR_ATTACHMENT1
+    };
 
+    // Generate our scene depth texture ...
     GenerateScreenTexture(bufferDepthTex, true);
     GenerateScreenTexture(bufferColourTex);
     GenerateScreenTexture(bufferNormalTex);
     GenerateScreenTexture(lightDiffuseTex);
     GenerateScreenTexture(lightSpecularTex);
 
-    // Attach to FBOs
+    // And now attach them to our FBOs
     glBindFramebuffer(GL_FRAMEBUFFER, bufferFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, bufferColourTex, 0);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, bufferNormalTex, 0);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, bufferDepthTex, 0);
     glDrawBuffers(2, buffers);
 
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return;
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        return;
+    }
 
     glBindFramebuffer(GL_FRAMEBUFFER, pointLightFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, lightDiffuseTex, 0);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, lightSpecularTex, 0);
     glDrawBuffers(2, buffers);
 
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return;
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        return;
+    }
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glEnable(GL_DEPTH_TEST);
@@ -100,6 +105,7 @@ Renderer::~Renderer(void) {
     glDeleteTextures(1, &bufferDepthTex);
     glDeleteTextures(1, &lightDiffuseTex);
     glDeleteTextures(1, &lightSpecularTex);
+
     glDeleteFramebuffers(1, &bufferFBO);
     glDeleteFramebuffers(1, &pointLightFBO);
 }
@@ -107,6 +113,7 @@ Renderer::~Renderer(void) {
 void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
     glGenTextures(1, &into);
     glBindTexture(GL_TEXTURE_2D, into);
+
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -115,7 +122,9 @@ void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
     GLuint format = depth ? GL_DEPTH_COMPONENT24 : GL_RGBA8;
     GLuint type = depth ? GL_DEPTH_COMPONENT : GL_RGBA;
 
-    glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, type, GL_UNSIGNED_BYTE, NULL);
+    glTexImage2D(GL_TEXTURE_2D, 0,
+        format, width, height, 0, type, GL_UNSIGNED_BYTE, NULL);
+
     glBindTexture(GL_TEXTURE_2D, 0);
 }
 
@@ -137,15 +146,17 @@ void Renderer::FillBuffers() {
     BindShader(sceneShader);
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "diffuseTex"), 0);
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "bumpTex"), 1);
-    glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, earthTex);
-    glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, earthBump);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, earthTex);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, earthBump);
 
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
     projMatrix = Matrix4::Perspective(1.0f, 10000.0f, (float)width / (float)height, 45.0f);
 
     UpdateShaderMatrices();
-
     heightMap->Draw();
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -163,17 +174,22 @@ void Renderer::DrawPointLights() {
     glDepthMask(GL_FALSE);
 
     glUniform1i(glGetUniformLocation(pointlightShader->GetProgram(), "depthTex"), 0);
-    glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, bufferDepthTex);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, bufferDepthTex);
+
     glUniform1i(glGetUniformLocation(pointlightShader->GetProgram(), "normTex"), 1);
-    glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, bufferNormalTex);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, bufferNormalTex);
 
     glUniform3fv(glGetUniformLocation(pointlightShader->GetProgram(), "cameraPos"), 1, (float*)&camera->GetPosition());
     glUniform2f(glGetUniformLocation(pointlightShader->GetProgram(), "pixelSize"), 1.0f / width, 1.0f / height);
 
     Matrix4 invViewProj = (projMatrix * viewMatrix).Inverse();
-    glUniformMatrix4fv(glGetUniformLocation(pointlightShader->GetProgram(), "inverseProjView"), 1, false, invViewProj.values);
+    glUniformMatrix4fv(glGetUniformLocation(pointlightShader->GetProgram(), "inverseProjView"),
+        1, false, invViewProj.values);
 
     UpdateShaderMatrices();
+
     for (int i = 0; i < LIGHT_NUM; ++i) {
         Light& l = pointLights[i];
         SetShaderLight(l);
@@ -196,13 +212,17 @@ void Renderer::CombineBuffers() {
     UpdateShaderMatrices();
 
     glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseTex"), 0);
-    glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, bufferColourTex);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, bufferColourTex);
 
     glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseLight"), 1);
-    glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, lightDiffuseTex);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, lightDiffuseTex);
 
     glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "specularLight"), 2);
-    glActiveTexture(GL_TEXTURE2); glBindTexture(GL_TEXTURE_2D, lightSpecularTex);
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_2D, lightSpecularTex);
+    glDisable(GL_CULL_FACE);
 
     quad->Draw();
 }

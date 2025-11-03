@@ -32,7 +32,8 @@ void main(void) {
     OUT.tangent = wTangent;
     OUT.binormal = cross(wTangent, wNormal) * tangent.w;
 
-    vec4 worldPos = (modelMatrix * vec4(position, 1.0));
+    vec4 worldPos = (modelMatrix * vec4(position, 1));
+
     OUT.worldPos = worldPos.xyz;
 
     gl_Position = (projMatrix * viewMatrix) * worldPos;

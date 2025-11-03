@@ -32,9 +32,9 @@ void main(void) {
     vec3 bumpNormal = texture(bumpTex, IN.texCoord).rgb;
     bumpNormal = normalize(TBN * normalize(bumpNormal * 2.0 - 1.0));
 
-    float lambert = max(dot(incident, bumpNormal), 0.0);
+    float lambert = max(dot(incident, bumpNormal), 0.0f);
     float distance = length(lightPos - IN.worldPos);
-    float attenuation = 1.0 - clamp(distance / lightRadius, 0.0, 1.0);
+    float attenuation = 1.0f - clamp(distance / lightRadius, 0.0, 1.0);
 
     float specFactor = clamp(dot(halfDir, bumpNormal), 0.0, 1.0);
     specFactor = pow(specFactor, 60.0);
@@ -42,6 +42,6 @@ void main(void) {
     vec3 surface = (diffuse.rgb * lightColour.rgb);
     fragColour.rgb = surface * lambert * attenuation;
     fragColour.rgb += (lightColour.rgb * specFactor) * attenuation * 0.33;
-    fragColour.rgb += surface * 0.1;
+    fragColour.rgb += surface * 0.1f;
     fragColour.a = diffuse.a;
 }

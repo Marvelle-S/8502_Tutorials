@@ -466,8 +466,8 @@ Mesh* Mesh::GenerateQuad() {
 		m->normals[i] = Vector3(0, 0, -1);
 		m->tangents[i] = Vector4(1, 0, 0, 1);
 	}
-	m->indices = new GLuint[6]{ 0, 1, 2, 2, 1, 3 };
-	m->numIndices = 6;
+	/*m->indices = new GLuint[4]{ 0, 1, 2, 3 };
+	m->numIndices = 6;*/
 	m->BufferData();
 	return m;
 }

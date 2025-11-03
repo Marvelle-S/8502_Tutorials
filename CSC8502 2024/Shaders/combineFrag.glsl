@@ -1,4 +1,5 @@
 #version 330 core
+
 uniform sampler2D diffuseTex;
 uniform sampler2D diffuseLight;
 uniform sampler2D specularLight;
@@ -14,8 +15,8 @@ void main(void) {
     vec3 light = texture(diffuseLight, IN.texCoord).xyz;
     vec3 specular = texture(specularLight, IN.texCoord).xyz;
 
-    fragColour.xyz = diffuse * 0.1;       // ambient
-    fragColour.xyz += diffuse * light;    // lambert
-    fragColour.xyz += specular;           // specular
+    fragColour.xyz = diffuse * 0.1;      // Ambient
+    fragColour.xyz += diffuse * light;   // Diffuse lighting
+    fragColour.xyz += specular;          // Specular lighting
     fragColour.a = 1.0;
 }

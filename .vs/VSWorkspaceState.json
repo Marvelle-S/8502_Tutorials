@@ -1,7 +1,10 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\CSC8502 2024",
+    "\\CSC8502 2024\\15) Deferred Shading",
+    "\\CSC8502 2024\\Shaders"
   ],
-  "SelectedNode": "\\GraphicsTutorials.sln",
+  "SelectedNode": "\\CSC8502 2024\\Shaders\\TexturedFragment.glsl",
   "PreviewInSolutionExplorer": false
 }

@@ -1,42 +1,44 @@
 #pragma once
 #include "../nclgl/OGLRenderer.h"
+
 class Camera;
 class Mesh;
 class HeightMap;
 
 class Renderer : public OGLRenderer {
 public:
-	Renderer(Window& parent);
-	~Renderer(void);
+    Renderer(Window& parent);
+    ~Renderer(void);
 
-	void RenderScene() override;
-	void UpdateScene(float dt) override;
+    void RenderScene() override;
+    void UpdateScene(float dt) override;
 
 protected:
-	void FillBuffers();		//G- Buffer Fill Render Pass
-	void DrawPointLights(); // Lighting Render Pass
-	void CombineBuffers();	// Combination Render Pass
-// Make new texture
-	void GenerateScreenTexture(GLuint& into, bool depth = false);
+    void FillBuffers();       // G-Buffer Fill Render Pass
+    void DrawPointLights();   // Lighting Render Pass
+    void CombineBuffers();    // Combination Render Pass
 
-	Shader* sceneShader;		// Shader to fill our GBuffers
-	Shader* pointlightShader;	// Shader to calculate lighting
-	Shader* combineShader;		// shader to stick it all together
+    void GenerateScreenTexture(GLuint& into, bool depth = false);
 
-	GLuint bufferFBO;			//FBO for our G-Buffer pass
-	GLuint bufferColourTex;		//Albedo goes here
-	GLuint bufferNormalTex;		//Normals go here
-	GLuint bufferDepthTex;		//Depth goes here
+    Shader* sceneShader;      // Shader to fill our GBuffers
+    Shader* pointlightShader; // Shader to calculate lighting
+    Shader* combineShader;    // Shader to stick it all together
 
-	GLuint pointLightFBO;		//FBO for our lighting pass
-	GLuint lightDiffuseTex;		//Store diffuse lighting
-	GLuint lightSpecularTex;	//Store specular lighting
+    GLuint bufferFBO;         // FBO for our G-Buffer pass
+    GLuint bufferColourTex;   // Albedo goes here
+    GLuint bufferNormalTex;   // Normals go here
+    GLuint bufferDepthTex;    // Depth goes here
 
-	HeightMap* heightMap;		//Terrain
-	Light* pointLights;			//Array of lighting data
-	Mesh* sphere;				// Light Volume
-	Mesh* quad;					//To draw a fullscren quad
-	Camera* camera;				// Our usual camera
-	GLuint earthTex;
-	GLuint earthBump;
+    GLuint pointLightFBO;     // FBO for our lighting pass
+    GLuint lightDiffuseTex;   // Store diffuse lighting
+    GLuint lightSpecularTex;  // Store specular lighting
+
+    HeightMap* heightMap;     // Terrain
+    Light* pointLights;       // Array of lighting data
+    Mesh* sphere;             // Light volume mesh
+    Mesh* quad;               // Full-screen quad
+    Camera* camera;           // Our usual camera
+
+    GLuint earthTex;
+    GLuint earthBump;
 };
