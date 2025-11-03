@@ -14,7 +14,7 @@
     <ClCompile Include="Renderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BlankProject.cpp">
+    <ClCompile Include="CSC8502_RealTimeGraphicsDemo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

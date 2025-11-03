@@ -1,8 +1,5 @@
-﻿  BlankProject.cpp
+﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (Blank Project.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  CSC8502_RealTimeGraphicsDemo.cpp
   Renderer.cpp
   Generating Code...
-H:\GitHub\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(4,19): error C2039: 'GenerateTriangle': is not a member of 'Mesh'
-      H:\GitHub\8502_Tutorials\CSC8502 2024\NCLGL\Mesh.h(42,7):
-      see declaration of 'Mesh'
-  
-H:\GitHub\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(4,19): error C3861: 'GenerateTriangle': identifier not found
+  BlankProject.vcxproj -> C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\CSC8502 Coursework - Real Time Graphics Demo.exe

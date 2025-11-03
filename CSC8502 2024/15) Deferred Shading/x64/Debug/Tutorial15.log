@@ -1,1 +1,3 @@
-﻿  Tutorial15.vcxproj -> C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\Tutorial 15 - Deferred Shading.exe
+﻿nclgl.lib(image_helper.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_helper.obj)' or at 'C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(image_DXT.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_DXT.obj)' or at 'C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+  Tutorial15.vcxproj -> C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\Tutorial 15 - Deferred Shading.exe
