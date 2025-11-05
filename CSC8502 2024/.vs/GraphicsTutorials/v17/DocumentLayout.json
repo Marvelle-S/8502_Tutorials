@@ -1,22 +1,42 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
+  "WorkspaceRootPath": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{2E797EF1-6CA2-4611-BC4F-A3146AEBB468}|13) Cube Mapping\\Tutorial13.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2E797EF1-6CA2-4611-BC4F-A3146AEBB468}|13) Cube Mapping\\Tutorial13.vcxproj|solutionrelative:13) Cube Mapping\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55C75BC7-89C2-4B38-8118-CF8C26426E7A}|15) Deferred Shading\\Tutorial15.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Tutorial15.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{55C75BC7-89C2-4B38-8118-CF8C26426E7A}|15) Deferred Shading\\Tutorial15.vcxproj|solutionrelative:15) Deferred Shading\\Tutorial15.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\skyboxVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\skyboxVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\skyboxFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\skyboxFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E797EF1-6CA2-4611-BC4F-A3146AEBB468}|13) Cube Mapping\\Tutorial13.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Tutorial13.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2E797EF1-6CA2-4611-BC4F-A3146AEBB468}|13) Cube Mapping\\Tutorial13.vcxproj|solutionrelative:13) Cube Mapping\\Tutorial13.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E797EF1-6CA2-4611-BC4F-A3146AEBB468}|13) Cube Mapping\\Tutorial13.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2E797EF1-6CA2-4611-BC4F-A3146AEBB468}|13) Cube Mapping\\Tutorial13.vcxproj|solutionrelative:13) Cube Mapping\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Textures\\noiseAdjusted.png||{58961B49-13E0-48C0-9258-13CBC4D40279}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Textures\\noiseAdjusted.png||{58961B49-13E0-48C0-9258-13CBC4D40279}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,15 +46,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
             },
             {
               "$type": "Bookmark",
@@ -42,54 +62,139 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Tutorial15.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Tutorial15.cpp",
-              "RelativeDocumentMoniker": "15) Deferred Shading\\Tutorial15.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\15) Deferred Shading\\Tutorial15.cpp",
-              "RelativeToolTip": "15) Deferred Shading\\Tutorial15.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-03T15:42:39.941Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "CSC8502_RealTimeGraphicsDemo.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "RelativeDocumentMoniker": "Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "RelativeToolTip": "Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-03T15:40:10.114Z",
+              "Title": "skyboxVertex.glsl",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\skyboxVertex.glsl",
+              "RelativeDocumentMoniker": "Shaders\\skyboxVertex.glsl",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\skyboxVertex.glsl",
+              "RelativeToolTip": "Shaders\\skyboxVertex.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-05T19:33:41.663Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Renderer.h",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
-              "RelativeDocumentMoniker": "Blank Project\\Renderer.h",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
-              "RelativeToolTip": "Blank Project\\Renderer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-03T15:40:09.16Z",
+              "DocumentIndex": 4,
+              "Title": "skyboxFragment.glsl",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\skyboxFragment.glsl",
+              "RelativeDocumentMoniker": "Shaders\\skyboxFragment.glsl",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\skyboxFragment.glsl",
+              "RelativeToolTip": "Shaders\\skyboxFragment.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-05T19:32:50.07Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "noiseAdjusted.png",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Textures\\noiseAdjusted.png",
+              "RelativeDocumentMoniker": "Textures\\noiseAdjusted.png",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Textures\\noiseAdjusted.png",
+              "RelativeToolTip": "Textures\\noiseAdjusted.png",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2025-11-05T17:46:13.792Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CSC8502_RealTimeGraphicsDemo.cpp",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
+              "RelativeDocumentMoniker": "Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
+              "RelativeToolTip": "Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-05T17:11:41.351Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
               "RelativeDocumentMoniker": "Blank Project\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
               "RelativeToolTip": "Blank Project\\Renderer.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAA/AAAAAAAAAA==",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAqwJkAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-03T15:40:07.645Z",
+              "WhenOpened": "2025-11-05T17:11:59.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Renderer.h",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
+              "RelativeDocumentMoniker": "Blank Project\\Renderer.h",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
+              "RelativeToolTip": "Blank Project\\Renderer.h",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-05T17:11:59.863Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "d5ff60d3-d052-4776-b5a3-8bad759e3a51",
+        "Display": 0,
+        "X": -39,
+        "Y": 199,
+        "Width": 1452,
+        "Height": 722,
+        "WindowState": 0
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Renderer.h",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Renderer.h",
+              "RelativeDocumentMoniker": "13) Cube Mapping\\Renderer.h",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Renderer.h",
+              "RelativeToolTip": "13) Cube Mapping\\Renderer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-05T18:16:37.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Renderer.cpp",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Renderer.cpp",
+              "RelativeDocumentMoniker": "13) Cube Mapping\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Renderer.cpp",
+              "RelativeToolTip": "13) Cube Mapping\\Renderer.cpp",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFYAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-05T18:16:38.02Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Tutorial13.cpp",
+              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Tutorial13.cpp",
+              "RelativeDocumentMoniker": "13) Cube Mapping\\Tutorial13.cpp",
+              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\13) Cube Mapping\\Tutorial13.cpp",
+              "RelativeToolTip": "13) Cube Mapping\\Tutorial13.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-05T18:46:19.283Z",
               "EditorCaption": ""
             }
           ]

@@ -1,3 +1,10 @@
-﻿nclgl.lib(image_helper.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_helper.obj)' or at 'C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
-nclgl.lib(image_DXT.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_DXT.obj)' or at 'C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
-  Tutorial15.vcxproj -> C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\Tutorial 15 - Deferred Shading.exe
+﻿  Renderer.cpp
+C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\15) Deferred Shading\Renderer.cpp(32,20): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
+C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\15) Deferred Shading\Renderer.cpp(30,38): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
+  Tutorial15.cpp
+  Generating Code...
+nclgl.lib(SOIL.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(SOIL.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(stb_image_aug.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(stb_image_aug.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(image_helper.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_helper.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(image_DXT.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_DXT.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+  Tutorial15.vcxproj -> C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\Tutorial 15 - Deferred Shading.exe

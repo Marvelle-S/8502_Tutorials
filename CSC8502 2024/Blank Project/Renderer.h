@@ -2,9 +2,8 @@
 #include "../nclgl/OGLRenderer.h"
 
 class Camera;
-class Shader;
-class HeightMap;
 class Mesh;
+class HeightMap;
 
 class Renderer : public OGLRenderer {
 public:
@@ -15,25 +14,36 @@ public:
     void UpdateScene(float dt) override;
 
 protected:
-    void DrawHeightmap();
-    void DrawWater();
+    void FillBuffers();       // G-Buffer Fill Render Pass
+    void DrawPointLights();   // Lighting Render Pass
     void DrawSkybox();
+    void CombineBuffers();    // Combination Render Pass
 
-    Shader* lightShader;
-    Shader* reflectShader;
+
+    void GenerateScreenTexture(GLuint& into, bool depth = false);
+
+    Shader* sceneShader;      // Shader to fill our GBuffers
+    Shader* pointlightShader; // Shader to calculate lighting
+    Shader* combineShader;    // Shader to stick it all together
     Shader* skyboxShader;
 
-    HeightMap* heightMap;
-    Mesh* quad;
+    GLuint bufferFBO;         // FBO for our G-Buffer pass
+    GLuint bufferColourTex;   // Albedo goes here
+    GLuint bufferNormalTex;   // Normals go here
+    GLuint bufferDepthTex;    // Depth goes here
 
-    Light* light;
-    Camera* camera;
+    GLuint pointLightFBO;     // FBO for our lighting pass
+    GLuint lightDiffuseTex;   // Store diffuse lighting
+    GLuint lightSpecularTex;  // Store specular lighting
 
-    GLuint cubeMap;
-    GLuint waterTex;
+    HeightMap* heightMap;     // Terrain
+    Light* pointLights;       // Array of lighting data
+    Mesh* sphere;             // Light volume mesh
+    Mesh* quad;               // Full-screen quad
+    Camera* camera;           // Our usual camera
+
+
     GLuint earthTex;
     GLuint earthBump;
-
-    float waterRotate;
-    float waterCycle;
+    GLuint cubeMap;
 };

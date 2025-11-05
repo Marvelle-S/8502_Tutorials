@@ -1,2 +1,9 @@
-﻿  tutorial14.cpp
-E:\CSC8502 2022\14) Shadow Mapping\tutorial14.cpp(2,10): fatal error C1083: Cannot open include file: 'Renderer.h': No such file or directory
+﻿  Renderer.cpp
+C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\14) Shadow Mapping\Renderer.cpp(77,33): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
+  tutorial14.cpp
+  Generating Code...
+nclgl.lib(SOIL.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(SOIL.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(stb_image_aug.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(stb_image_aug.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(image_helper.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_helper.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+nclgl.lib(image_DXT.obj) : warning LNK4099: PDB 'SOIL.pdb' was not found with 'nclgl.lib(image_DXT.obj)' or at 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\SOIL.pdb'; linking object as if no debug info
+  tutorial14.vcxproj -> C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\Tutorial 14 - Shadow Mapping.exe
