@@ -35,6 +35,8 @@ protected:
     GLuint pointLightFBO;     // FBO for our lighting pass
     GLuint lightDiffuseTex;   // Store diffuse lighting
     GLuint lightSpecularTex;  // Store specular lighting
+    GLuint skyboxTex;
+    GLuint skyboxFBO;
 
     HeightMap* heightMap;     // Terrain
     Light* pointLights;       // Array of lighting data

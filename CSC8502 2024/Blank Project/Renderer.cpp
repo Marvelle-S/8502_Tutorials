@@ -53,7 +53,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     sceneShader = new Shader("BumpVertex.glsl", "bufferFragment.glsl");
     pointlightShader = new Shader("pointlightvert.glsl", "pointlightfrag.glsl");
-    combineShader = new Shader("combinevert.glsl", "combinefrag.glsl");
+    combineShader = new Shader("combinevert.glsl", "combineFragPlus.glsl");
     skyboxShader = new Shader("skyboxVertex.glsl", "skyboxFragment.glsl");
 
     if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() ||
@@ -75,6 +75,21 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     GenerateScreenTexture(bufferNormalTex);
     GenerateScreenTexture(lightDiffuseTex);
     GenerateScreenTexture(lightSpecularTex);
+    GenerateScreenTexture(skyboxTex);   // RGBA texture for skybox
+
+
+    glGenFramebuffers(1, &skyboxFBO);
+    glBindFramebuffer(GL_FRAMEBUFFER, skyboxFBO);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, skyboxTex, 0);
+    GLenum skyboxBuffers[1] = { GL_COLOR_ATTACHMENT0 };
+    glDrawBuffers(1, skyboxBuffers);
+
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        return;
+    }
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
 
     // And now attach them to our FBOs
     glBindFramebuffer(GL_FRAMEBUFFER, bufferFBO);
@@ -150,13 +165,17 @@ void Renderer::UpdateScene(float dt) {
 
 void Renderer::RenderScene() {
     glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
-    FillBuffers();
-    DrawSkybox();
-    DrawPointLights();
-    CombineBuffers();
+
+    DrawSkybox();      // Render skybox first to separate texture
+    FillBuffers();     // Render terrain
+    DrawPointLights(); // Calculate lighting
+    CombineBuffers();  // Composite everything
 }
 
 void Renderer::DrawSkybox() {
+    glBindFramebuffer(GL_FRAMEBUFFER, skyboxFBO);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
     glDepthMask(GL_FALSE);
     BindShader(skyboxShader);
 
@@ -170,9 +189,12 @@ void Renderer::DrawSkybox() {
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_CUBE_MAP, cubeMap);
 
-    quad->Draw(); // Or use a cube mesh if you prefer full 3D cubemap rendering
+    quad->Draw();
     glDepthMask(GL_TRUE);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
+
 
 
 void Renderer::FillBuffers() {
@@ -190,13 +212,16 @@ void Renderer::FillBuffers() {
 
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
-    projMatrix = Matrix4::Perspective(1.0f, 10000.0f, (float)width / (float)height, 45.0f);
-
+    projMatrix = Matrix4::Perspective(1.0f, 10000.0f,
+        (float)width / (float)height, 45.0f);
     UpdateShaderMatrices();
+
     heightMap->Draw();
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
+
+
 
 void Renderer::DrawPointLights() {
     glBindFramebuffer(GL_FRAMEBUFFER, pointLightFBO);
@@ -242,15 +267,18 @@ void Renderer::DrawPointLights() {
 
 void Renderer::CombineBuffers() {
     BindShader(combineShader);
+
     modelMatrix.ToIdentity();
     viewMatrix.ToIdentity();
     projMatrix.ToIdentity();
     UpdateShaderMatrices();
 
+    // Terrain color
     glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseTex"), 0);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, bufferColourTex);
 
+    // Lighting
     glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseLight"), 1);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, lightDiffuseTex);
@@ -258,7 +286,18 @@ void Renderer::CombineBuffers() {
     glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "specularLight"), 2);
     glActiveTexture(GL_TEXTURE2);
     glBindTexture(GL_TEXTURE_2D, lightSpecularTex);
-    glDisable(GL_CULL_FACE);
 
+    // Skybox background
+    glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "skyboxTex"), 3);
+    glActiveTexture(GL_TEXTURE3);
+    glBindTexture(GL_TEXTURE_2D, skyboxTex);
+
+    // Depth buffer to know where to show skybox
+    glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "depthTex"), 4);
+    glActiveTexture(GL_TEXTURE4);
+    glBindTexture(GL_TEXTURE_2D, bufferDepthTex);
+
+    glDisable(GL_CULL_FACE);
     quad->Draw();
 }
+
