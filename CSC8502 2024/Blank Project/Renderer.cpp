@@ -7,15 +7,18 @@ const int LIGHT_NUM = 32;
 
 Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     sphere = Mesh::LoadFromMeshFile("Sphere.msh");
+    castle = Mesh::LoadFromMeshFile("Castle.msh");
+    if (!castle) return;
+
     quad = Mesh::GenerateQuad();
     heightMap = new HeightMap(TEXTUREDIR"noiseAdjusted.png");
 
     earthTex = SOIL_load_OGL_texture(
-        TEXTUREDIR"Barren Reds.JPG", SOIL_LOAD_AUTO,
+        TEXTUREDIR"Grassland.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
     earthBump = SOIL_load_OGL_texture(
-        TEXTUREDIR"Barren RedsDOT3.JPG", SOIL_LOAD_AUTO,
+        TEXTUREDIR"GrasslandNormal.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
     // === CUBEMAP ADDITION ===
@@ -25,12 +28,18 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
         SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
 
+    waterTex = SOIL_load_OGL_texture(TEXTUREDIR "water.TGA",
+        SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID,
+        SOIL_FLAG_MIPMAPS);
+
     if (!earthTex || !earthBump || !cubeMap) {
         return;
     }
 
     SetTextureRepeating(earthTex, true);
     SetTextureRepeating(earthBump, true);
+    SetTextureRepeating(waterTex, true);
 
     glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 
@@ -55,6 +64,10 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     pointlightShader = new Shader("pointlightvert.glsl", "pointlightfrag.glsl");
     combineShader = new Shader("combinevert.glsl", "combineFragPlus.glsl");
     skyboxShader = new Shader("skyboxVertex.glsl", "skyboxFragment.glsl");
+    reflectShader = new Shader("reflectVertex.glsl", "reflectFragment.glsl");
+
+    waterRotate = 0.0f;
+    waterCycle = 0.0f;
 
     if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() ||
         !combineShader->LoadSuccess()) {
@@ -128,6 +141,7 @@ Renderer::~Renderer(void) {
     delete heightMap;
     delete camera;
     delete sphere;
+    delete castle;
     delete quad;
     delete[] pointLights;
 
@@ -161,6 +175,9 @@ void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
 
 void Renderer::UpdateScene(float dt) {
     camera->UpdateCamera(dt);
+
+    waterRotate += dt * 2.0f;   // degrees per second
+    waterCycle += dt * 0.25f;  // texture movement
 }
 
 void Renderer::RenderScene() {
@@ -170,6 +187,7 @@ void Renderer::RenderScene() {
     FillBuffers();     // Render terrain
     DrawPointLights(); // Calculate lighting
     CombineBuffers();  // Composite everything
+    //DrawWater(); ignore for now, no idea how to do this
 }
 
 void Renderer::DrawSkybox() {
@@ -195,6 +213,43 @@ void Renderer::DrawSkybox() {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
+void Renderer::DrawWater() {
+    BindShader(reflectShader);
+
+    glUniform3fv(glGetUniformLocation(reflectShader->GetProgram(), "cameraPos"),
+        1, (float*)&camera->GetPosition());
+
+    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "diffuseTex"), 0);
+    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "cubeTex"), 2);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, waterTex);
+
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, cubeMap);
+
+    Vector3 hSize = heightMap->GetHeightmapSize(); // size of terrain
+
+    castleTransform = Matrix4::Translation(hSize * Vector3(0.5f, 0.0f, 0.5f)) *
+        Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f)); // scale down/up as needed
+
+    // Model transform: center quad on terrain and rotate to horizontal
+    modelMatrix = Matrix4::Translation(hSize * 0.5f) *
+        Matrix4::Scale(hSize * 0.5f) *
+        Matrix4::Rotation(90, Vector3(1, 0, 0));
+
+    // Texture animation
+    textureMatrix = Matrix4::Translation(Vector3(waterCycle, 0.0f, waterCycle)) *
+        Matrix4::Scale(Vector3(10, 10, 10)) *
+        Matrix4::Rotation(waterRotate, Vector3(0, 0, 1));
+
+    UpdateShaderMatrices();
+
+    // Draw water quad
+    quad->Draw();
+}
+
+
 
 
 void Renderer::FillBuffers() {
@@ -217,6 +272,16 @@ void Renderer::FillBuffers() {
     UpdateShaderMatrices();
 
     heightMap->Draw();
+
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, earthTex);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, earthBump);
+
+    modelMatrix = castleTransform;          // set castle transform
+    UpdateShaderMatrices();                 // update shader uniforms with model/view/proj/textureMatrix
+    castle->Draw();
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }

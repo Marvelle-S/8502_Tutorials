@@ -18,6 +18,7 @@ protected:
     void DrawPointLights();   // Lighting Render Pass
     void DrawSkybox();
     void CombineBuffers();    // Combination Render Pass
+    void DrawWater();
 
 
     void GenerateScreenTexture(GLuint& into, bool depth = false);
@@ -26,6 +27,7 @@ protected:
     Shader* pointlightShader; // Shader to calculate lighting
     Shader* combineShader;    // Shader to stick it all together
     Shader* skyboxShader;
+    Shader* reflectShader;
 
     GLuint bufferFBO;         // FBO for our G-Buffer pass
     GLuint bufferColourTex;   // Albedo goes here
@@ -41,11 +43,17 @@ protected:
     HeightMap* heightMap;     // Terrain
     Light* pointLights;       // Array of lighting data
     Mesh* sphere;             // Light volume mesh
+    Mesh* castle;
     Mesh* quad;               // Full-screen quad
     Camera* camera;           // Our usual camera
 
+    Matrix4 castleTransform;
 
     GLuint earthTex;
     GLuint earthBump;
     GLuint cubeMap;
+    GLuint waterTex;
+
+    float waterRotate;
+    float waterCycle;
 };
