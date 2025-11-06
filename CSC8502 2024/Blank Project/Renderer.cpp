@@ -44,6 +44,8 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
+    castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.5f, 0.0f, 0.5f)) *
+        Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f)); // scale down/up as needed
     camera = new Camera(-45.0f, 0.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
 
     pointLights = new Light[LIGHT_NUM];
@@ -213,41 +215,39 @@ void Renderer::DrawSkybox() {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-void Renderer::DrawWater() {
-    BindShader(reflectShader);
-
-    glUniform3fv(glGetUniformLocation(reflectShader->GetProgram(), "cameraPos"),
-        1, (float*)&camera->GetPosition());
-
-    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "diffuseTex"), 0);
-    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "cubeTex"), 2);
-
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, waterTex);
-
-    glActiveTexture(GL_TEXTURE2);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, cubeMap);
-
-    Vector3 hSize = heightMap->GetHeightmapSize(); // size of terrain
-
-    castleTransform = Matrix4::Translation(hSize * Vector3(0.5f, 0.0f, 0.5f)) *
-        Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f)); // scale down/up as needed
-
-    // Model transform: center quad on terrain and rotate to horizontal
-    modelMatrix = Matrix4::Translation(hSize * 0.5f) *
-        Matrix4::Scale(hSize * 0.5f) *
-        Matrix4::Rotation(90, Vector3(1, 0, 0));
-
-    // Texture animation
-    textureMatrix = Matrix4::Translation(Vector3(waterCycle, 0.0f, waterCycle)) *
-        Matrix4::Scale(Vector3(10, 10, 10)) *
-        Matrix4::Rotation(waterRotate, Vector3(0, 0, 1));
-
-    UpdateShaderMatrices();
-
-    // Draw water quad
-    quad->Draw();
-}
+//void Renderer::DrawWater() {
+//    BindShader(reflectShader);
+//
+//    glUniform3fv(glGetUniformLocation(reflectShader->GetProgram(), "cameraPos"),
+//        1, (float*)&camera->GetPosition());
+//
+//    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "diffuseTex"), 0);
+//    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "cubeTex"), 2);
+//
+//    glActiveTexture(GL_TEXTURE0);
+//    glBindTexture(GL_TEXTURE_2D, waterTex);
+//
+//    glActiveTexture(GL_TEXTURE2);
+//    glBindTexture(GL_TEXTURE_CUBE_MAP, cubeMap);
+//
+//    Vector3 hSize = heightMap->GetHeightmapSize(); // size of terrain
+//
+//
+//    // Model transform: center quad on terrain and rotate to horizontal
+//    modelMatrix = Matrix4::Translation(hSize * 0.5f) *
+//        Matrix4::Scale(hSize * 0.5f) *
+//        Matrix4::Rotation(90, Vector3(1, 0, 0));
+//
+//    // Texture animation
+//    textureMatrix = Matrix4::Translation(Vector3(waterCycle, 0.0f, waterCycle)) *
+//        Matrix4::Scale(Vector3(10, 10, 10)) *
+//        Matrix4::Rotation(waterRotate, Vector3(0, 0, 1));
+//
+//    UpdateShaderMatrices();
+//
+//    // Draw water quad
+//    quad->Draw();
+//}
 
 
 
@@ -279,6 +279,9 @@ void Renderer::FillBuffers() {
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, earthBump);
 
+    Vector3 heightmapSize = heightMap->GetHeightmapSize();
+
+    castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)) * Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f));
     modelMatrix = castleTransform;          // set castle transform
     UpdateShaderMatrices();                 // update shader uniforms with model/view/proj/textureMatrix
     castle->Draw();
