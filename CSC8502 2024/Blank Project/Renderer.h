@@ -1,5 +1,6 @@
 #pragma once
 #include "../nclgl/OGLRenderer.h"
+#include "../nclgl/SceneNode.h"
 
 class Camera;
 class Mesh;
@@ -12,6 +13,9 @@ public:
 
     void RenderScene() override;
     void UpdateScene(float dt) override;
+
+    void BlurControl(bool sizing);
+    void TimeSkip(bool skip);
 
 protected:
     void FillBuffers();       // G-Buffer Fill Render Pass
@@ -66,5 +70,10 @@ protected:
     GLuint processFBO;
     GLuint blurColourTex[2];
     Shader* blurShader;
-    const int POST_PASSES = 10;
+    int POST_PASSES = 1;
+
+    SceneNode* root;          // Root of the scene graph
+    SceneNode* terrainNode;   // Height map node
+    SceneNode* castleNode;    // Castle node
+
 };

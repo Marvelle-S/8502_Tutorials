@@ -40,4 +40,7 @@ static inline float DegToRad(const float rad)	{
 #define SHADERDIR	"../Shaders/"
 #define MESHDIR		"../Meshes/"
 #define TEXTUREDIR  "../Textures/"
+#define TEXTUREDIR_C "../Textures/CustomTex"
+#define TEXTUREDIR_DC "../Textures/CustomTex/DesertCubemap"
+#define TEXTUREDIR_MC "../Textures/CustomTex/MeadowCubemap"
 #define SOUNDSDIR	"../Sounds/"

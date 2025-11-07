@@ -23,6 +23,18 @@ int main()	{
 		if (Window::GetKeyboard()->KeyDown(KEYBOARD_F5)) {
 			Shader::ReloadAllShaders();
 		}
+		if (Window::GetKeyboard()->KeyDown(KEYBOARD_UP)) {
+			renderer.BlurControl(true);
+		}
+		if (Window::GetKeyboard()->KeyDown(KEYBOARD_DOWN)) {
+			renderer.BlurControl(false);
+		}
+		if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_9)) {
+			renderer.TimeSkip(false);
+		}
+		if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_8)) {
+			renderer.TimeSkip(true);
+		}
 	}
 	return 0;
 }

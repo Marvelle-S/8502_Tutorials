@@ -52,15 +52,30 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
+
     castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.5f, 0.0f, 0.5f)) *
         Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f)); // scale down/up as needed
+
+    // Noding
+    SceneNode* root = new SceneNode(); // Root of the entire world
+
+    // Heightmap node
+    SceneNode* terrainNode = new SceneNode(heightMap, Vector4(0.6f, 0.4f, 0.2f, 1.0f)); // Brownish color
+    terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0))); // World origin
+    root->AddChild(terrainNode);
+
+    // Castle node
+    SceneNode* castleNode = new SceneNode(castle, Vector4(0.8f, 0.8f, 0.8f, 1.0f)); // Gray
+    castleNode->SetTransform(Matrix4::Translation(Vector3(50, 10, -20))); // Position castle on terrain
+    root->AddChild(castleNode);
+
     camera = new Camera(-45.0f, 0.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
 
     pointLights = new Light[LIGHT_NUM];
     for (int i = 0; i < LIGHT_NUM; ++i) {
         Light& l = pointLights[i];
         l.SetPosition(Vector3(rand() % (int)heightmapSize.x,
-            150.0f,
+            350.0f,
             rand() % (int)heightmapSize.z));
 
         l.SetColour(Vector4(0.5f + (float)(rand() / (float)RAND_MAX),
@@ -470,4 +485,68 @@ void Renderer::PresentScene() {
     glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
 
     quad->Draw();
+}
+
+void Renderer::BlurControl(bool increase) {
+    if (increase) {
+        if (POST_PASSES <= 9) {
+            POST_PASSES++;
+        }
+    }
+    else {
+        if (POST_PASSES >= 1) {
+            POST_PASSES--;
+        }
+    }
+}
+
+void Renderer::TimeSkip(bool skip) {
+    if (skip) {
+        earthTex = SOIL_load_OGL_texture(
+            TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        earthBump = SOIL_load_OGL_texture(
+            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        castleTex = SOIL_load_OGL_texture(
+            TEXTUREDIR"Rocky.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        castleBump = SOIL_load_OGL_texture(
+            TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        // === CUBEMAP ADDITION ===
+        cubeMap = SOIL_load_OGL_cubemap(
+            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"ny.jpg",
+            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"ny.jpg",
+            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"ny.jpg",
+            SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
+    }
+    else {
+        earthTex = SOIL_load_OGL_texture(
+            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        earthBump = SOIL_load_OGL_texture(
+            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        castleTex = SOIL_load_OGL_texture(
+            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        castleBump = SOIL_load_OGL_texture(
+            TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
+            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+        // === CUBEMAP ADDITION ===
+        cubeMap = SOIL_load_OGL_cubemap(
+            TEXTUREDIR"rusted_west.jpg", TEXTUREDIR"rusted_east.jpg",
+            TEXTUREDIR"rusted_up.jpg", TEXTUREDIR"rusted_down.jpg",
+            TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
+            SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
+    }
 }
