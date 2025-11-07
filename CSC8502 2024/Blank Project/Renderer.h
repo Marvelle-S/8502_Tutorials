@@ -51,6 +51,8 @@ protected:
 
     GLuint earthTex;
     GLuint earthBump;
+    GLuint castleTex;
+    GLuint castleBump;
     GLuint cubeMap;
     GLuint waterTex;
 

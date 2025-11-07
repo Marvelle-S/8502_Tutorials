@@ -3,7 +3,7 @@
 #include "../nclgl/Camera.h"
 #include "../nclgl/Light.h"
 
-const int LIGHT_NUM = 32;
+const int LIGHT_NUM = 128;
 
 Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     sphere = Mesh::LoadFromMeshFile("Sphere.msh");
@@ -11,14 +11,22 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     if (!castle) return;
 
     quad = Mesh::GenerateQuad();
-    heightMap = new HeightMap(TEXTUREDIR"noiseAdjusted.png");
+    heightMap = new HeightMap(TEXTUREDIR"NoiseUpdated.png");
 
     earthTex = SOIL_load_OGL_texture(
-        TEXTUREDIR"Grassland.JPG", SOIL_LOAD_AUTO,
+        TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
     earthBump = SOIL_load_OGL_texture(
-        TEXTUREDIR"GrasslandNormal.JPG", SOIL_LOAD_AUTO,
+        TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+    castleTex = SOIL_load_OGL_texture(
+        TEXTUREDIR"Rocky.JPG", SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+    castleBump = SOIL_load_OGL_texture(
+        TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
     // === CUBEMAP ADDITION ===
@@ -275,9 +283,9 @@ void Renderer::FillBuffers() {
 
 
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, earthTex);
+    glBindTexture(GL_TEXTURE_2D, castleTex);
     glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, earthBump);
+    glBindTexture(GL_TEXTURE_2D, castleBump);
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 

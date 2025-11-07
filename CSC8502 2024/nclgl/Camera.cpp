@@ -23,24 +23,38 @@ void Camera::UpdateCamera(float dt) {
     Vector3 forward = rotation * Vector3(0, 0, -1);
     Vector3 right = rotation * Vector3(1, 0, 0);
 
-    // Keyboard movement
-    if (Window::GetKeyboard()->KeyDown(KEYBOARD_W)) {
+    if (freeMove) {
+        // Keyboard movement
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_W)) {
+            position += forward * speed;
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_S)) {
+            position -= forward * speed;
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_A)) {
+            position -= right * speed;
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_D)) {
+            position += right * speed;
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_SHIFT)) {
+            position.y += speed;
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_SPACE)) {
+            position.y -= speed;
+        }
+    }
+    else {
         position += forward * speed;
-    }
-    if (Window::GetKeyboard()->KeyDown(KEYBOARD_S)) {
-        position -= forward * speed;
-    }
-    if (Window::GetKeyboard()->KeyDown(KEYBOARD_A)) {
         position -= right * speed;
     }
-    if (Window::GetKeyboard()->KeyDown(KEYBOARD_D)) {
-        position += right * speed;
-    }
-    if (Window::GetKeyboard()->KeyDown(KEYBOARD_SHIFT)) {
-        position.y += speed;
-    }
-    if (Window::GetKeyboard()->KeyDown(KEYBOARD_SPACE)) {
-        position.y -= speed;
+
+    
+
+    // Freemove Toggle
+    if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_1)) {
+        if (freeMove) freeMove = false;
+        else freeMove = true;
     }
 }
 
