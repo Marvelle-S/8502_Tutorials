@@ -511,7 +511,7 @@ void Renderer::TimeSkip(bool skip) {
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
         castleTex = SOIL_load_OGL_texture(
-            TEXTUREDIR"Rocky.JPG", SOIL_LOAD_AUTO,
+            TEXTUREDIR_DC"py.jpg", SOIL_LOAD_AUTO,
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
         castleBump = SOIL_load_OGL_texture(
@@ -520,9 +520,9 @@ void Renderer::TimeSkip(bool skip) {
 
         // === CUBEMAP ADDITION ===
         cubeMap = SOIL_load_OGL_cubemap(
-            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"ny.jpg",
-            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"ny.jpg",
-            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"ny.jpg",
+            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"nx.jpg",
+            TEXTUREDIR_DC"px.jpg", TEXTUREDIR_DC"nz.jpg",
+            TEXTUREDIR_DC"py.jpg", TEXTUREDIR_DC"pz.jpg",
             SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
     }
     else {
