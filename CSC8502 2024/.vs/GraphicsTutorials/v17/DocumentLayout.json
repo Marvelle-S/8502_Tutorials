@@ -3,32 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9D4EB641-9F16-458C-AA69-448DA2C2464E}|10) Post Processing\\Tutorial10.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\10) Post Processing\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9D4EB641-9F16-458C-AA69-448DA2C2464E}|10) Post Processing\\Tutorial10.vcxproj|solutionrelative:10) Post Processing\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{52CBA66E-8806-488E-9C6C-E0BBDEECFC2E}|6) Scene Graph\\Tutorial6.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\6) Scene Graph\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{52CBA66E-8806-488E-9C6C-E0BBDEECFC2E}|6) Scene Graph\\Tutorial6.vcxproj|solutionrelative:6) Scene Graph\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFragPlus.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\combineFragPlus.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\SceneNode.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\SceneNode.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{E32F8803-372F-4674-A0E7-11E0FECF4B87}|5) Stencils \u0026 Scissors\\Tutorial5.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\5) Stencils \u0026 Scissors\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{E32F8803-372F-4674-A0E7-11E0FECF4B87}|5) Stencils \u0026 Scissors\\Tutorial5.vcxproj|solutionrelative:5) Stencils \u0026 Scissors\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Camera.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\USERS\\C1022792\\SOURCE\\REPOS\\8502_TUTORIALS\\CSC8502 2024\\NCLGL\\CAMERA.H||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:NCLGL\\CAMERA.H||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,33 +42,19 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
-              "RelativeDocumentMoniker": "Blank Project\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
-              "RelativeToolTip": "Blank Project\\Renderer.cpp",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-06T16:41:23.111Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "Renderer.h",
               "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
               "RelativeDocumentMoniker": "Blank Project\\Renderer.h",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
-              "RelativeToolTip": "Blank Project\\Renderer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAjAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h*",
+              "RelativeToolTip": "Blank Project\\Renderer.h*",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAABUAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-06T16:41:24.607Z",
+              "WhenOpened": "2025-11-07T13:35:29.466Z",
               "IsPinned": true,
               "EditorCaption": ""
             },
@@ -72,39 +62,80 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\10) Post Processing\\Renderer.cpp",
-              "RelativeDocumentMoniker": "10) Post Processing\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\10) Post Processing\\Renderer.cpp",
-              "RelativeToolTip": "10) Post Processing\\Renderer.cpp",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAACAAAAAoAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
+              "RelativeDocumentMoniker": "Blank Project\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
+              "RelativeToolTip": "Blank Project\\Renderer.cpp",
+              "ViewState": "AgIAABkBAAAAAAAAAADwvyMBAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-07T11:48:09.781Z",
+              "WhenOpened": "2025-11-07T14:09:25.172Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Camera.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp",
-              "RelativeDocumentMoniker": "nclgl\\Camera.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp",
-              "RelativeToolTip": "nclgl\\Camera.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAcAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "combineFragPlus.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFragPlus.glsl",
+              "RelativeDocumentMoniker": "Shaders\\combineFragPlus.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFragPlus.glsl",
+              "RelativeToolTip": "Shaders\\combineFragPlus.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-07T13:53:16.91Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SceneNode.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\SceneNode.cpp",
+              "RelativeDocumentMoniker": "nclgl\\SceneNode.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\SceneNode.cpp",
+              "RelativeToolTip": "nclgl\\SceneNode.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-07T11:18:23.259Z",
+              "WhenOpened": "2025-11-07T14:16:20.289Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "Renderer.h",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\6) Scene Graph\\Renderer.h",
+              "RelativeDocumentMoniker": "6) Scene Graph\\Renderer.h",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\6) Scene Graph\\Renderer.h",
+              "RelativeToolTip": "6) Scene Graph\\Renderer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-07T14:15:50.113Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Camera.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp",
+              "RelativeDocumentMoniker": "nclgl\\Camera.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.cpp",
+              "RelativeToolTip": "nclgl\\Camera.cpp",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-07T14:09:53.004Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "Camera.h",
               "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.h",
               "RelativeDocumentMoniker": "nclgl\\Camera.h",
               "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Camera.h",
               "RelativeToolTip": "nclgl\\Camera.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-07T11:18:22.486Z",
+              "WhenOpened": "2025-11-07T14:09:40.167Z",
               "EditorCaption": ""
             },
             {
@@ -116,33 +147,17 @@
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "combineFragPlus.glsl",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFragPlus.glsl",
-              "RelativeDocumentMoniker": "Shaders\\combineFragPlus.glsl",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\combineFragPlus.glsl",
-              "RelativeToolTip": "Shaders\\combineFragPlus.glsl",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-06T17:49:53.217Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "CSC8502_RealTimeGraphicsDemo.cpp",
-              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "RelativeDocumentMoniker": "Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "RelativeToolTip": "Blank Project\\CSC8502_RealTimeGraphicsDemo.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAACAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "Renderer.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\5) Stencils \u0026 Scissors\\Renderer.cpp",
+              "RelativeDocumentMoniker": "5) Stencils \u0026 Scissors\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\5) Stencils \u0026 Scissors\\Renderer.cpp",
+              "RelativeToolTip": "5) Stencils \u0026 Scissors\\Renderer.cpp",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB8AAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-06T17:30:49.869Z"
+              "WhenOpened": "2025-11-07T13:59:09.63Z",
+              "EditorCaption": ""
             }
           ]
         }

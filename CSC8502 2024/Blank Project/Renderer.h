@@ -19,6 +19,9 @@ protected:
     void DrawSkybox();
     void CombineBuffers();    // Combination Render Pass
     void DrawWater();
+    void DrawPostProcess();
+
+    void PresentScene();
 
 
     void GenerateScreenTexture(GLuint& into, bool depth = false);
@@ -58,4 +61,10 @@ protected:
 
     float waterRotate;
     float waterCycle;
+
+    // Post processing
+    GLuint processFBO;
+    GLuint blurColourTex[2];
+    Shader* blurShader;
+    const int POST_PASSES = 10;
 };

@@ -36,10 +36,10 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
         SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
 
-    waterTex = SOIL_load_OGL_texture(TEXTUREDIR "water.TGA",
+    /*waterTex = SOIL_load_OGL_texture(TEXTUREDIR "water.TGA",
         SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID,
-        SOIL_FLAG_MIPMAPS);
+        SOIL_FLAG_MIPMAPS);*/
 
     if (!earthTex || !earthBump || !cubeMap) {
         return;
@@ -74,10 +74,42 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     pointlightShader = new Shader("pointlightvert.glsl", "pointlightfrag.glsl");
     combineShader = new Shader("combinevert.glsl", "combineFragPlus.glsl");
     skyboxShader = new Shader("skyboxVertex.glsl", "skyboxFragment.glsl");
-    reflectShader = new Shader("reflectVertex.glsl", "reflectFragment.glsl");
+    /*reflectShader = new Shader("reflectVertex.glsl", "reflectFragment.glsl");*/
 
-    waterRotate = 0.0f;
-    waterCycle = 0.0f;
+    // === Post-Processing Setup ===
+    blurShader = new Shader("TexturedVertex.glsl", "processfrag.glsl");
+
+    if (!blurShader->LoadSuccess()) {
+        std::cerr << "Failed to load blur shader!\n";
+        return;
+    }
+
+    // Two color buffers for ping-pong blur
+    for (int i = 0; i < 2; ++i) {
+        glGenTextures(1, &blurColourTex[i]);
+        glBindTexture(GL_TEXTURE_2D, blurColourTex[i]);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0,
+            GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    }
+
+    // Create FBO for post-processing
+    glGenFramebuffers(1, &processFBO);
+    glBindFramebuffer(GL_FRAMEBUFFER, processFBO);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
+
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        std::cerr << "Failed to create processFBO!\n";
+        return;
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+
+    /*waterRotate = 0.0f;
+    waterCycle = 0.0f;*/
 
     if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() ||
         !combineShader->LoadSuccess()) {
@@ -155,6 +187,10 @@ Renderer::~Renderer(void) {
     delete quad;
     delete[] pointLights;
 
+    delete blurShader;
+    glDeleteFramebuffers(1, &processFBO);
+    glDeleteTextures(2, blurColourTex);
+
     glDeleteTextures(1, &bufferColourTex);
     glDeleteTextures(1, &bufferNormalTex);
     glDeleteTextures(1, &bufferDepthTex);
@@ -197,7 +233,17 @@ void Renderer::RenderScene() {
     FillBuffers();     // Render terrain
     DrawPointLights(); // Calculate lighting
     CombineBuffers();  // Composite everything
+
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
+    glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
+    glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
+        GL_COLOR_BUFFER_BIT, GL_NEAREST);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
     //DrawWater(); ignore for now, no idea how to do this
+    DrawPostProcess();
+    PresentScene();
 }
 
 void Renderer::DrawSkybox() {
@@ -275,7 +321,7 @@ void Renderer::FillBuffers() {
 
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
-    projMatrix = Matrix4::Perspective(1.0f, 10000.0f,
+    projMatrix = Matrix4::Perspective(1.0f, 30000.0f,
         (float)width / (float)height, 45.0f);
     UpdateShaderMatrices();
 
@@ -289,7 +335,7 @@ void Renderer::FillBuffers() {
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-    castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)) * Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f));
+    castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)) * Matrix4::Scale(Vector3(30.0f, 30.0f, 30.0f));
     modelMatrix = castleTransform;          // set castle transform
     UpdateShaderMatrices();                 // update shader uniforms with model/view/proj/textureMatrix
     castle->Draw();
@@ -377,3 +423,51 @@ void Renderer::CombineBuffers() {
     quad->Draw();
 }
 
+void Renderer::DrawPostProcess() {
+    glBindFramebuffer(GL_FRAMEBUFFER, processFBO);
+    BindShader(blurShader);
+
+    modelMatrix.ToIdentity();
+    viewMatrix.ToIdentity();
+    projMatrix.ToIdentity();
+    UpdateShaderMatrices();
+
+    glDisable(GL_DEPTH_TEST);
+    glActiveTexture(GL_TEXTURE0);
+    glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
+
+    // Ping-pong between the two textures
+    for (int i = 0; i < POST_PASSES; ++i) {
+        // Horizontal pass
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[1], 0);
+        glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "isVertical"), 0);
+        glBindTexture(GL_TEXTURE_2D, blurColourTex[0]);
+        quad->Draw();
+
+        // Vertical pass
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
+        glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "isVertical"), 1);
+        glBindTexture(GL_TEXTURE_2D, blurColourTex[1]);
+        quad->Draw();
+    }
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glEnable(GL_DEPTH_TEST);
+}
+
+void Renderer::PresentScene() {
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    BindShader(blurShader); // or a simple textured shader
+    modelMatrix.ToIdentity();
+    viewMatrix.ToIdentity();
+    projMatrix.ToIdentity();
+    UpdateShaderMatrices();
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, blurColourTex[0]);
+    glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
+
+    quad->Draw();
+}

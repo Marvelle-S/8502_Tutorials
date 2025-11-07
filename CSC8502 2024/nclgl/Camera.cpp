@@ -53,8 +53,7 @@ void Camera::UpdateCamera(float dt) {
 
     // Freemove Toggle
     if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_1)) {
-        if (freeMove) freeMove = false;
-        else freeMove = true;
+        freeMove = !freeMove;
     }
 }
 
