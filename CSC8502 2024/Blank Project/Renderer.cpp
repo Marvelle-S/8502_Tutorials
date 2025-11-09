@@ -3,8 +3,6 @@
 #include "../nclgl/Camera.h"
 #include "../nclgl/Light.h"
 
-const int LIGHT_NUM = 128;
-
 Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     sphere = Mesh::LoadFromMeshFile("Sphere.msh");
     castle = Mesh::LoadFromMeshFile("Castle.msh");
@@ -13,60 +11,22 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     quad = Mesh::GenerateQuad();
     heightMap = new HeightMap(TEXTUREDIR"NoiseUpdated.png");
 
-    earthTex = SOIL_load_OGL_texture(
-        TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
-        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
-
-    earthBump = SOIL_load_OGL_texture(
-        TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
-        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
-
-    castleTex = SOIL_load_OGL_texture(
-        TEXTUREDIR"Rocky.JPG", SOIL_LOAD_AUTO,
-        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
-
-    castleBump = SOIL_load_OGL_texture(
-        TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
-        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
-
-    // === CUBEMAP ADDITION ===
-    cubeMap = SOIL_load_OGL_cubemap(
-        TEXTUREDIR"rusted_west.jpg", TEXTUREDIR"rusted_east.jpg",
-        TEXTUREDIR"rusted_up.jpg", TEXTUREDIR"rusted_down.jpg",
-        TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
-        SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
-
-    /*waterTex = SOIL_load_OGL_texture(TEXTUREDIR "water.TGA",
-        SOIL_LOAD_AUTO,
-        SOIL_CREATE_NEW_ID,
-        SOIL_FLAG_MIPMAPS);*/
-
-    if (!earthTex || !earthBump || !cubeMap) {
-        return;
-    }
-
-    SetTextureRepeating(earthTex, true);
-    SetTextureRepeating(earthBump, true);
-    SetTextureRepeating(waterTex, true);
-
-    glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
+    SetStartTexture();
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-    castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.5f, 0.0f, 0.5f)) *
-        Matrix4::Scale(Vector3(10.0f, 10.0f, 10.0f)); // scale down/up as needed
+    // === SCENE GRAPH SETUP ===
+    root = new SceneNodeUpdated();  // Create root node
 
-    // Noding
-    SceneNode* root = new SceneNode(); // Root of the entire world
-
-    // Heightmap node
-    SceneNode* terrainNode = new SceneNode(heightMap, Vector4(0.6f, 0.4f, 0.2f, 1.0f)); // Brownish color
-    terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0))); // World origin
+    // Terrain node with textures
+    SceneNodeUpdated* terrainNode = new SceneNodeUpdated(heightMap, earthTex, earthBump);
+    terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0)));
     root->AddChild(terrainNode);
 
-    // Castle node
-    SceneNode* castleNode = new SceneNode(castle, Vector4(0.8f, 0.8f, 0.8f, 1.0f)); // Gray
-    castleNode->SetTransform(Matrix4::Translation(Vector3(50, 10, -20))); // Position castle on terrain
+    // Castle node with textures
+    SceneNodeUpdated* castleNode = new SceneNodeUpdated(castle, castleTex, castleBump);
+    castleNode->SetTransform(Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)));
+    castleNode->SetModelScale(Vector3(30.0f, 30.0f, 30.0f));
     root->AddChild(castleNode);
 
     camera = new Camera(-45.0f, 0.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
@@ -89,9 +49,6 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     pointlightShader = new Shader("pointlightvert.glsl", "pointlightfrag.glsl");
     combineShader = new Shader("combinevert.glsl", "combineFragPlus.glsl");
     skyboxShader = new Shader("skyboxVertex.glsl", "skyboxFragment.glsl");
-    /*reflectShader = new Shader("reflectVertex.glsl", "reflectFragment.glsl");*/
-
-    // === Post-Processing Setup ===
     blurShader = new Shader("TexturedVertex.glsl", "processfrag.glsl");
 
     if (!blurShader->LoadSuccess()) {
@@ -122,10 +79,6 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     }
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-
-    /*waterRotate = 0.0f;
-    waterCycle = 0.0f;*/
-
     if (!sceneShader->LoadSuccess() || !pointlightShader->LoadSuccess() ||
         !combineShader->LoadSuccess()) {
         return;
@@ -139,14 +92,12 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         GL_COLOR_ATTACHMENT1
     };
 
-    // Generate our scene depth texture ...
     GenerateScreenTexture(bufferDepthTex, true);
     GenerateScreenTexture(bufferColourTex);
     GenerateScreenTexture(bufferNormalTex);
     GenerateScreenTexture(lightDiffuseTex);
     GenerateScreenTexture(lightSpecularTex);
-    GenerateScreenTexture(skyboxTex);   // RGBA texture for skybox
-
+    GenerateScreenTexture(skyboxTex);
 
     glGenFramebuffers(1, &skyboxFBO);
     glBindFramebuffer(GL_FRAMEBUFFER, skyboxFBO);
@@ -160,8 +111,6 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-
-    // And now attach them to our FBOs
     glBindFramebuffer(GL_FRAMEBUFFER, bufferFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, bufferColourTex, 0);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, bufferNormalTex, 0);
@@ -194,15 +143,16 @@ Renderer::~Renderer(void) {
     delete combineShader;
     delete pointlightShader;
     delete skyboxShader;
+    delete blurShader;
 
-    delete heightMap;
+    delete root;  // This deletes the entire scene graph including nodes
+    // Don't delete heightMap or castle - they're owned by scene nodes now
+
     delete camera;
     delete sphere;
-    delete castle;
     delete quad;
     delete[] pointLights;
 
-    delete blurShader;
     glDeleteFramebuffers(1, &processFBO);
     glDeleteTextures(2, blurColourTex);
 
@@ -211,9 +161,11 @@ Renderer::~Renderer(void) {
     glDeleteTextures(1, &bufferDepthTex);
     glDeleteTextures(1, &lightDiffuseTex);
     glDeleteTextures(1, &lightSpecularTex);
+    glDeleteTextures(1, &skyboxTex);
 
     glDeleteFramebuffers(1, &bufferFBO);
     glDeleteFramebuffers(1, &pointLightFBO);
+    glDeleteFramebuffers(1, &skyboxFBO);
 }
 
 void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
@@ -236,9 +188,7 @@ void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
 
 void Renderer::UpdateScene(float dt) {
     camera->UpdateCamera(dt);
-
-    waterRotate += dt * 2.0f;   // degrees per second
-    waterCycle += dt * 0.25f;  // texture movement
+    root->Update(dt);  // Update the scene graph
 }
 
 void Renderer::RenderScene() {
@@ -329,31 +279,14 @@ void Renderer::FillBuffers() {
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "diffuseTex"), 0);
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "bumpTex"), 1);
 
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, earthTex);
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, earthBump);
-
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
     projMatrix = Matrix4::Perspective(1.0f, 30000.0f,
         (float)width / (float)height, 45.0f);
     UpdateShaderMatrices();
 
-    heightMap->Draw();
-
-
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, castleTex);
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, castleBump);
-
-    Vector3 heightmapSize = heightMap->GetHeightmapSize();
-
-    castleTransform = Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)) * Matrix4::Scale(Vector3(30.0f, 30.0f, 30.0f));
-    modelMatrix = castleTransform;          // set castle transform
-    UpdateShaderMatrices();                 // update shader uniforms with model/view/proj/textureMatrix
-    castle->Draw();
+    // Draw the entire scene graph
+    DrawNode(root);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
@@ -511,42 +444,109 @@ void Renderer::TimeSkip(bool skip) {
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
         castleTex = SOIL_load_OGL_texture(
-            TEXTUREDIR_DC"py.jpg", SOIL_LOAD_AUTO,
+            TEXTUREDIR_DC"Rocky.JPG", SOIL_LOAD_AUTO,
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
         castleBump = SOIL_load_OGL_texture(
             TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
-        // === CUBEMAP ADDITION ===
         cubeMap = SOIL_load_OGL_cubemap(
-            TEXTUREDIR_DC"ny.jpg", TEXTUREDIR_DC"nx.jpg",
-            TEXTUREDIR_DC"px.jpg", TEXTUREDIR_DC"nz.jpg",
-            TEXTUREDIR_DC"py.jpg", TEXTUREDIR_DC"pz.jpg",
+            TEXTUREDIR_DC"px.jpg", TEXTUREDIR_DC"nx.jpg",
+            TEXTUREDIR_DC"py.jpg", TEXTUREDIR_DC"ny.jpg",
+            TEXTUREDIR_DC"pz.jpg", TEXTUREDIR_DC"nz.jpg",
             SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
     }
     else {
-        earthTex = SOIL_load_OGL_texture(
-            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
-            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+        SetStartTexture();
+    }
 
-        earthBump = SOIL_load_OGL_texture(
-            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
-            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+    // Update scene node textures
+    UpdateNodeTextures(root);
+}
 
-        castleTex = SOIL_load_OGL_texture(
-            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
-            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+void Renderer::SetStartTexture() {
+    earthTex = SOIL_load_OGL_texture(
+        TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
-        castleBump = SOIL_load_OGL_texture(
-            TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
-            SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+    earthBump = SOIL_load_OGL_texture(
+        TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
-        // === CUBEMAP ADDITION ===
-        cubeMap = SOIL_load_OGL_cubemap(
-            TEXTUREDIR"rusted_west.jpg", TEXTUREDIR"rusted_east.jpg",
-            TEXTUREDIR"rusted_up.jpg", TEXTUREDIR"rusted_down.jpg",
-            TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
-            SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
+    castleTex = SOIL_load_OGL_texture(
+        TEXTUREDIR"Rocky.JPG", SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+    castleBump = SOIL_load_OGL_texture(
+        TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
+
+    // === CUBEMAP ADDITION ===
+    cubeMap = SOIL_load_OGL_cubemap(
+        TEXTUREDIR"rusted_west.jpg", TEXTUREDIR"rusted_east.jpg",
+        TEXTUREDIR"rusted_up.jpg", TEXTUREDIR"rusted_down.jpg",
+        TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
+        SOIL_LOAD_RGB, SOIL_CREATE_NEW_ID, 0);
+
+    /*waterTex = SOIL_load_OGL_texture(TEXTUREDIR "water.TGA",
+        SOIL_LOAD_AUTO,
+        SOIL_CREATE_NEW_ID,
+        SOIL_FLAG_MIPMAPS);*/
+
+    if (!earthTex || !earthBump || !cubeMap) {
+        return;
+    }
+
+    SetTextureRepeating(earthTex, true);
+    SetTextureRepeating(earthBump, true);
+    SetTextureRepeating(waterTex, true);
+
+    glEnable(GL_TEXTURE_CUBE_MAP_SEAMLESS);
+}
+
+void Renderer::DrawNode(SceneNodeUpdated* n) {
+    if (!n) return;
+
+    if (n->GetMesh()) {
+        // Bind this node's textures
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, n->GetTexture());
+
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, n->GetBumpTexture());
+
+        // Set model matrix with world transform and scale
+        modelMatrix = n->GetWorldTransform() * Matrix4::Scale(n->GetModelScale());
+        UpdateShaderMatrices();
+
+        // Draw the mesh
+        n->Draw(*this);
+    }
+
+    // Recursively draw all children
+    for (std::vector<SceneNodeUpdated*>::const_iterator i = n->GetChildIteratorStart();
+        i != n->GetChildIteratorEnd(); ++i) {
+        DrawNode(*i);
+    }
+}
+
+void Renderer::UpdateNodeTextures(SceneNodeUpdated* node) {
+    if (!node) return;
+
+    // Update textures based on mesh type
+    if (node->GetMesh() == heightMap) {
+        node->SetTexture(earthTex);
+        node->SetBumpTexture(earthBump);
+    }
+    else if (node->GetMesh() == castle) {
+        node->SetTexture(castleTex);
+        node->SetBumpTexture(castleBump);
+    }
+
+    // Recursively update children
+    for (std::vector<SceneNodeUpdated*>::const_iterator i = node->GetChildIteratorStart();
+        i != node->GetChildIteratorEnd(); ++i) {
+        UpdateNodeTextures(*i);
     }
 }

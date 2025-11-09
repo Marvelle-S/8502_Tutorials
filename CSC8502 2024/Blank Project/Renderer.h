@@ -1,79 +1,73 @@
 #pragma once
-#include "../nclgl/OGLRenderer.h"
-#include "../nclgl/SceneNode.h"
 
-class Camera;
-class Mesh;
-class HeightMap;
+#include "../nclgl/OGLRenderer.h"
+#include "../nclgl/Camera.h"
+#include "../nclgl/Light.h"
+#include "../nclgl/HeightMap.h"
+#include "../nclgl/SceneNodeUpdated.h"  // Add this
+
+const int LIGHT_NUM = 32;
 
 class Renderer : public OGLRenderer {
 public:
     Renderer(Window& parent);
     ~Renderer(void);
 
-    void RenderScene() override;
-    void UpdateScene(float dt) override;
-
-    void BlurControl(bool sizing);
+    void UpdateScene(float dt);
+    void RenderScene();
+    void BlurControl(bool increase);
     void TimeSkip(bool skip);
 
 protected:
-    void FillBuffers();       // G-Buffer Fill Render Pass
-    void DrawPointLights();   // Lighting Render Pass
     void DrawSkybox();
-    void CombineBuffers();    // Combination Render Pass
-    void DrawWater();
+    void FillBuffers();
+    void DrawPointLights();
+    void CombineBuffers();
     void DrawPostProcess();
-
     void PresentScene();
-
-
+    void SetStartTexture();
     void GenerateScreenTexture(GLuint& into, bool depth = false);
 
-    Shader* sceneShader;      // Shader to fill our GBuffers
-    Shader* pointlightShader; // Shader to calculate lighting
-    Shader* combineShader;    // Shader to stick it all together
+    void DrawNode(SceneNodeUpdated* n);  // Add this
+    void UpdateNodeTextures(SceneNodeUpdated* node);  // Add this helper
+
+    // Scene Graph
+    SceneNodeUpdated* root;  // Add this
+
+    // Existing members...
+    Shader* sceneShader;
+    Shader* pointlightShader;
+    Shader* combineShader;
     Shader* skyboxShader;
-    Shader* reflectShader;
+    Shader* blurShader;
 
-    GLuint bufferFBO;         // FBO for our G-Buffer pass
-    GLuint bufferColourTex;   // Albedo goes here
-    GLuint bufferNormalTex;   // Normals go here
-    GLuint bufferDepthTex;    // Depth goes here
-
-    GLuint pointLightFBO;     // FBO for our lighting pass
-    GLuint lightDiffuseTex;   // Store diffuse lighting
-    GLuint lightSpecularTex;  // Store specular lighting
+    GLuint bufferFBO;
+    GLuint bufferColourTex;
+    GLuint bufferNormalTex;
+    GLuint bufferDepthTex;
+    GLuint lightDiffuseTex;
+    GLuint lightSpecularTex;
     GLuint skyboxTex;
     GLuint skyboxFBO;
+    GLuint processFBO;
+    GLuint blurColourTex[2];
+    GLuint pointLightFBO;
 
-    HeightMap* heightMap;     // Terrain
-    Light* pointLights;       // Array of lighting data
-    Mesh* sphere;             // Light volume mesh
+    HeightMap* heightMap;
     Mesh* castle;
-    Mesh* quad;               // Full-screen quad
-    Camera* camera;           // Our usual camera
-
-    Matrix4 castleTransform;
+    Mesh* sphere;
+    Mesh* quad;
+    Light* pointLights;
+    Camera* camera;
 
     GLuint earthTex;
     GLuint earthBump;
+    GLuint cubeMap;
     GLuint castleTex;
     GLuint castleBump;
-    GLuint cubeMap;
     GLuint waterTex;
 
-    float waterRotate;
-    float waterCycle;
+    Matrix4 castleTransform;
 
-    // Post processing
-    GLuint processFBO;
-    GLuint blurColourTex[2];
-    Shader* blurShader;
     int POST_PASSES = 1;
-
-    SceneNode* root;          // Root of the scene graph
-    SceneNode* terrainNode;   // Height map node
-    SceneNode* castleNode;    // Castle node
-
 };
