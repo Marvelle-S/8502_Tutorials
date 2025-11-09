@@ -15,10 +15,9 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-    // === SCENE GRAPH SETUP ===
+    // SCENE GRAPH SETUP
     root = new SceneNodeUpdated();  // Create root node
 
-    // Terrain node with textures
     SceneNodeUpdated* terrainNode = new SceneNodeUpdated(heightMap, earthTex, earthBump);
     terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0)));
     root->AddChild(terrainNode);
@@ -30,6 +29,22 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     root->AddChild(castleNode);
 
     camera = new Camera(-45.0f, 0.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
+
+    //std::vector<Camera::CameraKeyframe> cameraTrackA = {
+    //Camera::CameraKeyframe(Vector3(0, 10, 0), 0.0f, 0.0f),      // forward
+    //Camera::CameraKeyframe(Vector3(50, 15, 50), -10.0f, 45.0f), // downright
+    //Camera::CameraKeyframe(Vector3(100, 10, 0), 5.0f, 90.0f),   // slightly up-right
+    //Camera::CameraKeyframe(Vector3(50, 5, -50), 0.0f, 180.0f)   // back
+    //};
+    std::vector<Camera::CameraKeyframe> cameraTrackB = {
+        Camera::CameraKeyframe(Vector3(-322.442, 920.687, 4471.43), 5.96986f, 283.631f),
+        Camera::CameraKeyframe(Vector3(2843, 3167.5, 712.025), -33.0126f, 200.95f),
+        Camera::CameraKeyframe(Vector3(8370.58f, 1450.68f, 2067.68f), -9.38f, 115.21f),
+        Camera::CameraKeyframe(Vector3(7233.86f, 1450.68f, 7867.57f), -10.85f, 36.74f)
+    };
+    camera->SetTrackSpeed(500.0f);
+    camera->SetTrackPoints(cameraTrackB);
+    
 
     pointLights = new Light[LIGHT_NUM];
     for (int i = 0; i < LIGHT_NUM; ++i) {
@@ -281,7 +296,7 @@ void Renderer::FillBuffers() {
 
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
-    projMatrix = Matrix4::Perspective(1.0f, 30000.0f,
+    projMatrix = Matrix4::Perspective(1.0f, 100000.0f,
         (float)width / (float)height, 45.0f);
     UpdateShaderMatrices();
 

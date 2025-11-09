@@ -1,9 +1,20 @@
 #pragma once
 #include "Matrix4.h"
 #include "Vector3.h"
+#include <vector>
 
 class Camera {
 public:
+    struct CameraKeyframe {
+        Vector3 position;
+        float pitch;
+        float yaw;
+
+        CameraKeyframe(Vector3 pos, float p, float y)
+            : position(pos), pitch(p), yaw(y) {
+        }
+    };
+
     Camera(void) {
         yaw = 0.0f;
         pitch = 0.0f;
@@ -29,7 +40,16 @@ public:
     float GetPitch() const { return pitch; }
     void SetPitch(float p) { pitch = p; }
 
+    void PrintCameraPosition();
+    void SetTrackPoints(const std::vector<CameraKeyframe>& points);
+    void SetTrackSpeed(float speed) { trackSpeed = speed; }
+
 protected:
+    std::vector<CameraKeyframe> trackPoints;
+    int currentTrackIndex = 0;
+    float trackProgress = 0.0f;
+    float trackSpeed = 10.0f;
+
     float yaw;
     float pitch;
     bool freeMove = true;
