@@ -69,5 +69,5 @@ protected:
 
     Matrix4 castleTransform;
 
-    int POST_PASSES = 1;
+    int POST_PASSES = 0;
 };
