@@ -17,6 +17,9 @@ public:
     void RenderScene();
     void BlurControl(bool increase);
     void TimeSkip(bool skip);
+    void ToggleSplitScreen();
+    void ToggleActiveCamera();
+    Camera* GetActiveCamera();
 
 protected:
     void DrawSkybox();
@@ -52,6 +55,8 @@ protected:
     GLuint processFBO;
     GLuint blurColourTex[2];
     GLuint pointLightFBO;
+    GLuint combinedFBO;
+    GLuint combinedTex;
 
     HeightMap* heightMap;
     Mesh* castle;
@@ -70,4 +75,11 @@ protected:
     Matrix4 castleTransform;
 
     int POST_PASSES = 1;
+
+    Camera* camera2;              // Second camera
+    bool splitScreenEnabled;      // Toggle split screen on/off
+    int activeCamera;             // 0 = camera1, 1 = camera2
+    bool independentCameraControl; // Toggle which camera to control
+
+    void RenderViewport(Camera* cam, int x, int y, int w, int h);
 };

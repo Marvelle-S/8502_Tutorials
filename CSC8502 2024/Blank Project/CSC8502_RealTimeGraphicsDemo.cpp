@@ -1,40 +1,51 @@
 #include "../NCLGL/window.h"
 #include "Renderer.h"
 
-int main()	{
-	Window w("Make your own project!", 1280, 720, false);
+int main() {
+    Window w("8502 Project: Marvelle Steven", 1280, 720, false);
+    if (!w.HasInitialised()) {
+        return -1;
+    }
 
-	if(!w.HasInitialised()) {
-		return -1;
-	}
-	
-	Renderer renderer(w);
-	if(!renderer.HasInitialised()) {
-		return -1;
-	}
+    Renderer renderer(w);
+    if (!renderer.HasInitialised()) {
+        return -1;
+    }
 
-	w.LockMouseToWindow(true);
-	w.ShowOSPointer(false);
+    w.LockMouseToWindow(true);
+    w.ShowOSPointer(false);
 
-	while(w.UpdateWindow()  && !Window::GetKeyboard()->KeyDown(KEYBOARD_ESCAPE)){
-		renderer.UpdateScene(w.GetTimer()->GetTimeDeltaSeconds());
-		renderer.RenderScene();
-		renderer.SwapBuffers();
-		if (Window::GetKeyboard()->KeyDown(KEYBOARD_F5)) {
-			Shader::ReloadAllShaders();
-		}
-		if (Window::GetKeyboard()->KeyDown(KEYBOARD_UP)) {
-			renderer.BlurControl(true);
-		}
-		if (Window::GetKeyboard()->KeyDown(KEYBOARD_DOWN)) {
-			renderer.BlurControl(false);
-		}
-		if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_9)) {
-			renderer.TimeSkip(false);
-		}
-		if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_8)) {
-			renderer.TimeSkip(true);
-		}
-	}
-	return 0;
+    while (w.UpdateWindow() && !Window::GetKeyboard()->KeyDown(KEYBOARD_ESCAPE)) {
+        float dt = w.GetTimer()->GetTimeDeltaSeconds();
+
+        // Handle input
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_F5)) {
+            Shader::ReloadAllShaders();
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_UP)) {
+            renderer.BlurControl(true);
+        }
+        if (Window::GetKeyboard()->KeyDown(KEYBOARD_DOWN)) {
+            renderer.BlurControl(false);
+        }
+        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_9)) {
+            renderer.TimeSkip(false);
+        }
+        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_8)) {
+            renderer.TimeSkip(true);
+        }
+        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_V)) {
+            renderer.ToggleSplitScreen();
+        }
+        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_C)) {
+            renderer.ToggleActiveCamera();
+        }
+
+        // Update scene (this handles camera updates internally)
+        renderer.UpdateScene(dt);
+        renderer.RenderScene();
+        renderer.SwapBuffers();
+    }
+
+    return 0;
 }

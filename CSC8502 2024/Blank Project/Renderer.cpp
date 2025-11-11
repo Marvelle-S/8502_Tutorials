@@ -29,6 +29,10 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     root->AddChild(castleNode);
 
     camera = new Camera(-45.0f, 0.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
+    camera2 = new Camera(-45.0f, 180.0f, heightmapSize * Vector3(0.5f, 5.0f, 0.5f));
+    splitScreenEnabled = false;
+    activeCamera = 0;
+    independentCameraControl = true;
 
     //std::vector<Camera::CameraKeyframe> cameraTrackA = {
     //Camera::CameraKeyframe(Vector3(0, 10, 0), 0.0f, 0.0f),      // forward
@@ -145,6 +149,20 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         return;
     }
 
+   
+    GenerateScreenTexture(combinedTex);
+
+    glGenFramebuffers(1, &combinedFBO);
+    glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, combinedTex, 0);
+
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        std::cerr << "Failed to create combinedFBO!\n";
+        return;
+    }
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
@@ -159,6 +177,7 @@ Renderer::~Renderer(void) {
     delete pointlightShader;
     delete skyboxShader;
     delete blurShader;
+    delete camera2;
 
     delete root;  // This deletes the entire scene graph including nodes
     // Don't delete heightMap or castle - they're owned by scene nodes now
@@ -181,6 +200,9 @@ Renderer::~Renderer(void) {
     glDeleteFramebuffers(1, &bufferFBO);
     glDeleteFramebuffers(1, &pointLightFBO);
     glDeleteFramebuffers(1, &skyboxFBO);
+
+    glDeleteTextures(1, &combinedTex);
+    glDeleteFramebuffers(1, &combinedFBO);
 }
 
 void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
@@ -202,28 +224,74 @@ void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
 }
 
 void Renderer::UpdateScene(float dt) {
-    camera->UpdateCamera(dt);
+    if (independentCameraControl) {
+        GetActiveCamera()->UpdateCamera(dt);
+    }
+    else {
+        // Update both cameras if not independent
+        camera->UpdateCamera(dt);
+        camera2->UpdateCamera(dt);
+    }
     root->Update(dt);  // Update the scene graph
 }
 
 void Renderer::RenderScene() {
-    glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
-
-    DrawSkybox();      // Render skybox first to separate texture
-    FillBuffers();     // Render terrain
-    DrawPointLights(); // Calculate lighting
-    CombineBuffers();  // Composite everything
-
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
-    glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
-    glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
-        GL_COLOR_BUFFER_BIT, GL_NEAREST);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    //DrawWater(); ignore for now, no idea how to do this
-    DrawPostProcess();
-    PresentScene();
+    if (splitScreenEnabled) {
+        int halfHeight = height / 2;
+
+        // Render camera 1 (top half) - Store original and set to camera
+        Camera* tempCamera = camera;
+        camera = camera;  // Already camera, but being explicit
+        projMatrix = Matrix4::Perspective(1.0f, 100000.0f, (float)width / (float)halfHeight, 45.0f);
+        glViewport(0, 0, width, height);
+        DrawSkybox();
+        FillBuffers();
+        DrawPointLights();
+        CombineBuffers();
+
+        // Blit top half from combined buffer to screen
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glBlitFramebuffer(0, 0, width, height,
+            0, halfHeight, width, height,
+            GL_COLOR_BUFFER_BIT, GL_LINEAR);
+
+        // Render camera 2 (bottom half) - SWITCH TO CAMERA2
+        camera = camera2;  // <-- FIX: Use camera2, not camera
+        projMatrix = Matrix4::Perspective(1.0f, 100000.0f, (float)width / (float)halfHeight, 45.0f);
+        glViewport(0, 0, width, height);
+        DrawSkybox();
+        FillBuffers();
+        DrawPointLights();
+        CombineBuffers();
+
+        // Blit bottom half from combined buffer to screen
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glBlitFramebuffer(0, 0, width, height,
+            0, 0, width, halfHeight,
+            GL_COLOR_BUFFER_BIT, GL_LINEAR);
+
+        // Restore original camera
+        camera = tempCamera;
+
+        // Draw dividing line
+        glDisable(GL_DEPTH_TEST);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(0, halfHeight - 2, width, 4);
+        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glDisable(GL_SCISSOR_TEST);
+        glEnable(GL_DEPTH_TEST);
+        glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
+    }
+    else {
+        // Single camera mode
+        RenderViewport(camera, 0, 0, width, height);
+    }
 }
 
 void Renderer::DrawSkybox() {
@@ -234,8 +302,9 @@ void Renderer::DrawSkybox() {
     BindShader(skyboxShader);
 
     viewMatrix = camera->BuildViewMatrix();
-    projMatrix = Matrix4::Perspective(1.0f, 10000.0f,
-        (float)width / (float)height, 45.0f);
+    // Don't recalculate projMatrix here - use the one set in RenderViewport
+    // projMatrix = Matrix4::Perspective(1.0f, 10000.0f,
+    //     (float)width / (float)height, 45.0f);
 
     UpdateShaderMatrices();
 
@@ -296,8 +365,9 @@ void Renderer::FillBuffers() {
 
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
-    projMatrix = Matrix4::Perspective(1.0f, 100000.0f,
-        (float)width / (float)height, 45.0f);
+    // Don't recalculate projMatrix here - use the one set in RenderViewport
+    // projMatrix = Matrix4::Perspective(1.0f, 100000.0f,
+    //     (float)width / (float)height, 45.0f);
     UpdateShaderMatrices();
 
     // Draw the entire scene graph
@@ -351,6 +421,9 @@ void Renderer::DrawPointLights() {
 }
 
 void Renderer::CombineBuffers() {
+    glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);  // Changed from 0
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the buffer
+
     BindShader(combineShader);
 
     modelMatrix.ToIdentity();
@@ -384,6 +457,9 @@ void Renderer::CombineBuffers() {
 
     glDisable(GL_CULL_FACE);
     quad->Draw();
+    glEnable(GL_CULL_FACE);  // Re-enable after drawing
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void Renderer::DrawPostProcess() {
@@ -564,4 +640,69 @@ void Renderer::UpdateNodeTextures(SceneNodeUpdated* node) {
         i != node->GetChildIteratorEnd(); ++i) {
         UpdateNodeTextures(*i);
     }
+}
+
+void Renderer::ToggleSplitScreen() {
+    splitScreenEnabled = !splitScreenEnabled;
+}
+
+void Renderer::ToggleActiveCamera() {
+    activeCamera = (activeCamera == 0) ? 1 : 0;
+}
+
+Camera* Renderer::GetActiveCamera() {
+    return (activeCamera == 0) ? camera : camera2;
+}
+
+void Renderer::RenderViewport(Camera* cam, int x, int y, int w, int h) {
+    // Store original camera
+    Camera* originalCamera = camera;
+    camera = cam;
+
+    // Update projection matrix for this viewport's aspect ratio
+    float aspectRatio = (float)w / (float)h;
+    projMatrix = Matrix4::Perspective(1.0f, 100000.0f, aspectRatio, 45.0f);
+
+    // DON'T use scissor/viewport for FBO rendering - render at full resolution
+    glViewport(0, 0, width, height);
+    glDisable(GL_SCISSOR_TEST);
+
+    // Render pipeline for this viewport (writes to full-screen FBOs)
+    DrawSkybox();
+    FillBuffers();
+    DrawPointLights();
+    CombineBuffers();
+
+    // Now present the combined result to the correct viewport region
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+    // Enable scissor and viewport for final presentation
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(x, y, w, h);
+    glViewport(x, y, w, h);
+
+    BindShader(blurShader); // Use as passthrough shader
+    modelMatrix.ToIdentity();
+    viewMatrix.ToIdentity();
+    projMatrix.ToIdentity();
+    UpdateShaderMatrices();
+
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_BLEND);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, combinedTex);
+    glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
+
+    // If your blur shader needs this uniform, set it to disable blurring
+    glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "isVertical"), 0);
+
+    quad->Draw();
+
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_BLEND);
+    glDisable(GL_SCISSOR_TEST);
+
+    // Restore original camera
+    camera = originalCamera;
 }
