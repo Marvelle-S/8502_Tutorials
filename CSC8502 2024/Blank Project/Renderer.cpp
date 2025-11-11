@@ -15,14 +15,12 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-    // SCENE GRAPH SETUP
-    root = new SceneNodeUpdated();  // Create root node
+    root = new SceneNodeUpdated();
 
     SceneNodeUpdated* terrainNode = new SceneNodeUpdated(heightMap, earthTex, earthBump);
     terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0)));
     root->AddChild(terrainNode);
 
-    // Castle node with textures
     SceneNodeUpdated* castleNode = new SceneNodeUpdated(castle, castleTex, castleBump);
     castleNode->SetTransform(Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)));
     castleNode->SetModelScale(Vector3(30.0f, 30.0f, 30.0f));
@@ -34,12 +32,6 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     activeCamera = 0;
     independentCameraControl = true;
 
-    //std::vector<Camera::CameraKeyframe> cameraTrackA = {
-    //Camera::CameraKeyframe(Vector3(0, 10, 0), 0.0f, 0.0f),      // forward
-    //Camera::CameraKeyframe(Vector3(50, 15, 50), -10.0f, 45.0f), // downright
-    //Camera::CameraKeyframe(Vector3(100, 10, 0), 5.0f, 90.0f),   // slightly up-right
-    //Camera::CameraKeyframe(Vector3(50, 5, -50), 0.0f, 180.0f)   // back
-    //};
     std::vector<Camera::CameraKeyframe> cameraTrackB = {
         Camera::CameraKeyframe(Vector3(-322.442, 920.687, 4471.43), 5.96986f, 283.631f),
         Camera::CameraKeyframe(Vector3(2843, 3167.5, 712.025), -33.0126f, 200.95f),
@@ -75,7 +67,6 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         return;
     }
 
-    // Two color buffers for ping-pong blur
     for (int i = 0; i < 2; ++i) {
         glGenTextures(1, &blurColourTex[i]);
         glBindTexture(GL_TEXTURE_2D, blurColourTex[i]);
@@ -87,7 +78,6 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
             GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     }
 
-    // Create FBO for post-processing
     glGenFramebuffers(1, &processFBO);
     glBindFramebuffer(GL_FRAMEBUFFER, processFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
@@ -179,8 +169,7 @@ Renderer::~Renderer(void) {
     delete blurShader;
     delete camera2;
 
-    delete root;  // This deletes the entire scene graph including nodes
-    // Don't delete heightMap or castle - they're owned by scene nodes now
+    delete root;  // Castle & Lands
 
     delete camera;
     delete sphere;
@@ -552,7 +541,6 @@ void Renderer::TimeSkip(bool skip) {
         SetStartTexture();
     }
 
-    // Update scene node textures
     UpdateNodeTextures(root);
 }
 
