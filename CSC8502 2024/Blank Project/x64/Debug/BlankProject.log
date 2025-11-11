@@ -1,24 +1,9 @@
 ﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (Blank Project.vcxproj).  This can lead to incorrect clean and rebuild behavior.
-  CSC8502_RealTimeGraphicsDemo.cpp
   Renderer.cpp
-C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(44,59): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(44,50): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(44,40): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(45,54): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(58,20): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(56,38): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-  Generating Code...
-nclgl.lib(Shader.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(OGLRenderer.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Keyboard.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Window.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Matrix4.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Mesh.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(HeightMap.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(SceneNodesUpdated.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Mouse.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(GameTimer.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Matrix2.obj) : warning LNK4205: 'C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.pdb' is missing current debugging information for referencing module; linking object as if no debug info
-nclgl.lib(Camera.obj) : warning LNK4020: a type record in 'c:\users\cetus\source\repos\8502_tutorials\csc8502 2024\x64\debug\nclgl.pdb' is corrupted; some symbols and types may not be accessible from the debugger
-nclgl.lib(glad.obj) : warning LNK4020: a type record in 'c:\users\cetus\source\repos\8502_tutorials\csc8502 2024\x64\debug\nclgl.pdb' is corrupted; some symbols and types may not be accessible from the debugger
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(45,59): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(45,50): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(45,40): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(46,54): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(59,20): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(57,38): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
   BlankProject.vcxproj -> C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\CSC8502 Coursework - Real Time Graphics Demo.exe

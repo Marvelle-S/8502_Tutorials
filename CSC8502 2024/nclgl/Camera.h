@@ -52,6 +52,6 @@ protected:
 
     float yaw;
     float pitch;
-    bool freeMove = false;
+    bool freeMove = true;
     Vector3 position; // Defaults to (0,0,0)
 };

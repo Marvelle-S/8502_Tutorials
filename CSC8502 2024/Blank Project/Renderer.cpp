@@ -10,17 +10,20 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     quad = Mesh::GenerateQuad();
     heightMap = new HeightMap(TEXTUREDIR"NoiseUpdated.png");
+    rainTexture = 0;
 
     SetStartTexture();
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-    root = new SceneNodeUpdated();
+    // SCENE GRAPH SETUP
+    root = new SceneNodeUpdated();  // Create root node
 
     SceneNodeUpdated* terrainNode = new SceneNodeUpdated(heightMap, earthTex, earthBump);
     terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0)));
     root->AddChild(terrainNode);
 
+    // Castle node with textures
     SceneNodeUpdated* castleNode = new SceneNodeUpdated(castle, castleTex, castleBump);
     castleNode->SetTransform(Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)));
     castleNode->SetModelScale(Vector3(30.0f, 30.0f, 30.0f));
@@ -32,6 +35,12 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     activeCamera = 0;
     independentCameraControl = true;
 
+    //std::vector<Camera::CameraKeyframe> cameraTrackA = {
+    //Camera::CameraKeyframe(Vector3(0, 10, 0), 0.0f, 0.0f),      // forward
+    //Camera::CameraKeyframe(Vector3(50, 15, 50), -10.0f, 45.0f), // downright
+    //Camera::CameraKeyframe(Vector3(100, 10, 0), 5.0f, 90.0f),   // slightly up-right
+    //Camera::CameraKeyframe(Vector3(50, 5, -50), 0.0f, 180.0f)   // back
+    //};
     std::vector<Camera::CameraKeyframe> cameraTrackB = {
         Camera::CameraKeyframe(Vector3(-322.442, 920.687, 4471.43), 5.96986f, 283.631f),
         Camera::CameraKeyframe(Vector3(2843, 3167.5, 712.025), -33.0126f, 200.95f),
@@ -56,6 +65,67 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         l.SetRadius(900.0f + (rand() % 250));
     }
 
+    // Initialize fog
+    fogEnabled = false;
+    fogColor = Vector4(0.7f, 0.7f, 0.8f, 1.0f); // Grayish fog
+    fogDensity = 0.0005f;
+    fogStart = 1000.0f;
+    fogEnd = 5000.0f;
+
+    // Initialize rain
+    rainEnabled = false;
+    rainShader = new Shader("rainVertex.glsl", "rainFragment.glsl");
+
+    if (rainShader->LoadSuccess()) {
+        rainParticles = Mesh::GenerateQuad();
+
+        // Create a rain streak texture (vertical line)
+        const int texWidth = 4;
+        const int texHeight = 16;
+        unsigned char rainTexData[texWidth * texHeight * 4];
+
+        for (int y = 0; y < texHeight; y++) {
+            for (int x = 0; x < texWidth; x++) {
+                int index = (y * texWidth + x) * 4;
+
+                // Create a vertical gradient that's brighter in the middle
+                float horizontalFade = 1.0f - abs(x - texWidth / 2.0f) / (texWidth / 2.0f);
+                float verticalFade = 1.0f - (float)y / texHeight; // Fade towards bottom
+                float alpha = horizontalFade * verticalFade * 255.0f;
+
+                rainTexData[index + 0] = 255; // R
+                rainTexData[index + 1] = 255; // G
+                rainTexData[index + 2] = 255; // B
+                rainTexData[index + 3] = (unsigned char)alpha; // A
+            }
+        }
+
+        glGenTextures(1, &rainTexture);
+        glBindTexture(GL_TEXTURE_2D, rainTexture);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texWidth, texHeight, 0,
+            GL_RGBA, GL_UNSIGNED_BYTE, rainTexData);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+        // Initialize rain drops
+        Vector3 heightmapSize = heightMap->GetHeightmapSize();
+        rainDrops.reserve(MAX_RAIN_DROPS);
+
+        for (int i = 0; i < MAX_RAIN_DROPS; ++i) {
+            RainDrop drop;
+            drop.position = Vector3(
+                (float)(rand() % (int)heightmapSize.x),
+                (float)(rand() % 2000 + 1000),
+                (float)(rand() % (int)heightmapSize.z)
+            );
+            drop.velocity = 500.0f + (float)(rand() % 200);
+            drop.lifetime = (float)(rand() % 100) / 100.0f;
+            rainDrops.push_back(drop);
+        }
+    }
+
     sceneShader = new Shader("BumpVertex.glsl", "bufferFragment.glsl");
     pointlightShader = new Shader("pointlightvert.glsl", "pointlightfrag.glsl");
     combineShader = new Shader("combinevert.glsl", "combineFragPlus.glsl");
@@ -67,6 +137,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         return;
     }
 
+    // Two color buffers for ping-pong blur
     for (int i = 0; i < 2; ++i) {
         glGenTextures(1, &blurColourTex[i]);
         glBindTexture(GL_TEXTURE_2D, blurColourTex[i]);
@@ -78,6 +149,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
             GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     }
 
+    // Create FBO for post-processing
     glGenFramebuffers(1, &processFBO);
     glBindFramebuffer(GL_FRAMEBUFFER, processFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
@@ -169,12 +241,19 @@ Renderer::~Renderer(void) {
     delete blurShader;
     delete camera2;
 
-    delete root;  // Castle & Lands
+    delete root;  // This deletes the entire scene graph including nodes
+    // Don't delete heightMap or castle - they're owned by scene nodes now
 
     delete camera;
     delete sphere;
     delete quad;
     delete[] pointLights;
+
+    delete rainShader;
+    delete rainParticles;
+    if (rainTexture != 0) {
+        glDeleteTextures(1, &rainTexture);
+    }
 
     glDeleteFramebuffers(1, &processFBO);
     glDeleteTextures(2, blurColourTex);
@@ -217,11 +296,15 @@ void Renderer::UpdateScene(float dt) {
         GetActiveCamera()->UpdateCamera(dt);
     }
     else {
-        // Update both cameras if not independent
         camera->UpdateCamera(dt);
         camera2->UpdateCamera(dt);
     }
-    root->Update(dt);  // Update the scene graph
+    root->Update(dt);
+    
+    // Update rain
+    if (rainEnabled) {
+        UpdateRain(dt);
+    }
 }
 
 void Renderer::RenderScene() {
@@ -231,43 +314,85 @@ void Renderer::RenderScene() {
     if (splitScreenEnabled) {
         int halfHeight = height / 2;
 
-        // Render camera 1 (top half) - Store original and set to camera
+        // Top viewport
         Camera* tempCamera = camera;
-        camera = camera;  // Already camera, but being explicit
+        camera = camera;
         projMatrix = Matrix4::Perspective(1.0f, 100000.0f, (float)width / (float)halfHeight, 45.0f);
         glViewport(0, 0, width, height);
+
         DrawSkybox();
         FillBuffers();
         DrawPointLights();
         CombineBuffers();
 
-        // Blit top half from combined buffer to screen
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        glBlitFramebuffer(0, 0, width, height,
-            0, halfHeight, width, height,
-            GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        if (rainEnabled) {
+            glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);
+            DrawRain();
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        }
 
-        // Render camera 2 (bottom half) - SWITCH TO CAMERA2
-        camera = camera2;  // <-- FIX: Use camera2, not camera
+        // ADD BLUR HERE if POST_PASSES > 0
+        if (POST_PASSES > 0) {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
+            glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
+                GL_COLOR_BUFFER_BIT, GL_NEAREST);
+            DrawPostProcess();
+
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, processFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            glBlitFramebuffer(0, 0, width, height,
+                0, halfHeight, width, height,
+                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        }
+        else {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            glBlitFramebuffer(0, 0, width, height,
+                0, halfHeight, width, height,
+                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        }
+
+        // Bottom viewport - same changes
+        camera = camera2;
         projMatrix = Matrix4::Perspective(1.0f, 100000.0f, (float)width / (float)halfHeight, 45.0f);
         glViewport(0, 0, width, height);
+
         DrawSkybox();
         FillBuffers();
         DrawPointLights();
         CombineBuffers();
 
-        // Blit bottom half from combined buffer to screen
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        glBlitFramebuffer(0, 0, width, height,
-            0, 0, width, halfHeight,
-            GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        if (rainEnabled) {
+            glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);
+            DrawRain();
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        }
 
-        // Restore original camera
+        if (POST_PASSES > 0) {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
+            glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
+                GL_COLOR_BUFFER_BIT, GL_NEAREST);
+            DrawPostProcess();
+
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, processFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            glBlitFramebuffer(0, 0, width, height,
+                0, 0, width, halfHeight,
+                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        }
+        else {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            glBlitFramebuffer(0, 0, width, height,
+                0, 0, width, halfHeight,
+                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        }
+
         camera = tempCamera;
 
-        // Draw dividing line
+        // Dividing line
         glDisable(GL_DEPTH_TEST);
         glEnable(GL_SCISSOR_TEST);
         glScissor(0, halfHeight - 2, width, 4);
@@ -352,14 +477,28 @@ void Renderer::FillBuffers() {
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "diffuseTex"), 0);
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "bumpTex"), 1);
 
+    // Set fog uniforms
+    GLuint fogEnabledLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogEnabled");
+    GLuint fogColorLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogColor");
+    GLuint fogDensityLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogDensity");
+    GLuint fogStartLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogStart");
+    GLuint fogEndLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogEnd");
+    GLuint cameraPosLoc = glGetUniformLocation(sceneShader->GetProgram(), "cameraPos");
+
+    if (fogEnabledLoc != -1) glUniform1i(fogEnabledLoc, fogEnabled);
+    if (fogColorLoc != -1) glUniform4fv(fogColorLoc, 1, (float*)&fogColor);
+    if (fogDensityLoc != -1) glUniform1f(fogDensityLoc, fogDensity);
+    if (fogStartLoc != -1) glUniform1f(fogStartLoc, fogStart);
+    if (fogEndLoc != -1) glUniform1f(fogEndLoc, fogEnd);
+    if (cameraPosLoc != -1) {
+        Vector3 camPos = camera->GetPosition();
+        glUniform3fv(cameraPosLoc, 1, (float*)&camPos);
+    }
+
     modelMatrix.ToIdentity();
     viewMatrix = camera->BuildViewMatrix();
-    // Don't recalculate projMatrix here - use the one set in RenderViewport
-    // projMatrix = Matrix4::Perspective(1.0f, 100000.0f,
-    //     (float)width / (float)height, 45.0f);
     UpdateShaderMatrices();
 
-    // Draw the entire scene graph
     DrawNode(root);
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -541,6 +680,7 @@ void Renderer::TimeSkip(bool skip) {
         SetStartTexture();
     }
 
+    // Update scene node textures
     UpdateNodeTextures(root);
 }
 
@@ -643,54 +783,160 @@ Camera* Renderer::GetActiveCamera() {
 }
 
 void Renderer::RenderViewport(Camera* cam, int x, int y, int w, int h) {
-    // Store original camera
     Camera* originalCamera = camera;
     camera = cam;
 
-    // Update projection matrix for this viewport's aspect ratio
     float aspectRatio = (float)w / (float)h;
     projMatrix = Matrix4::Perspective(1.0f, 100000.0f, aspectRatio, 45.0f);
 
-    // DON'T use scissor/viewport for FBO rendering - render at full resolution
     glViewport(0, 0, width, height);
     glDisable(GL_SCISSOR_TEST);
 
-    // Render pipeline for this viewport (writes to full-screen FBOs)
+    // Render pipeline
     DrawSkybox();
     FillBuffers();
     DrawPointLights();
     CombineBuffers();
 
-    // Now present the combined result to the correct viewport region
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    // ADD RAIN RENDERING HERE
+    if (rainEnabled) {
+        glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);
+        DrawRain();
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    }
 
-    // Enable scissor and viewport for final presentation
-    glEnable(GL_SCISSOR_TEST);
-    glScissor(x, y, w, h);
-    glViewport(x, y, w, h);
+    // Apply blur post-processing if needed
+    if (POST_PASSES > 0) {
+        // Copy combined result to blur input
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
+        glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
+            GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
-    BindShader(blurShader); // Use as passthrough shader
-    modelMatrix.ToIdentity();
-    viewMatrix.ToIdentity();
-    projMatrix.ToIdentity();
+        // Apply blur
+        DrawPostProcess();
+
+        // Use blurred result for presentation
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(x, y, w, h);
+        glViewport(x, y, w, h);
+
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        BindShader(blurShader);
+        modelMatrix.ToIdentity();
+        viewMatrix.ToIdentity();
+        projMatrix.ToIdentity();
+        UpdateShaderMatrices();
+
+        glDisable(GL_DEPTH_TEST);
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, blurColourTex[0]);
+        glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
+        quad->Draw();
+        glEnable(GL_DEPTH_TEST);
+    }
+    else {
+        // No blur - just present combined texture directly
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(x, y, w, h);
+        glViewport(x, y, w, h);
+
+        BindShader(blurShader);
+        modelMatrix.ToIdentity();
+        viewMatrix.ToIdentity();
+        projMatrix.ToIdentity();
+        UpdateShaderMatrices();
+
+        glDisable(GL_DEPTH_TEST);
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, combinedTex);
+        glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
+        quad->Draw();
+        glEnable(GL_DEPTH_TEST);
+    }
+
+    glDisable(GL_SCISSOR_TEST);
+    camera = originalCamera;
+}
+
+void Renderer::ToggleFog() {
+    fogEnabled = !fogEnabled;
+}
+
+void Renderer::ToggleRain() {
+    rainEnabled = !rainEnabled;
+}
+
+void Renderer::UpdateRain(float dt) {
+    Vector3 heightmapSize = heightMap->GetHeightmapSize();
+
+    for (auto& drop : rainDrops) {
+        // Update position
+        drop.position.y -= drop.velocity * dt;
+        drop.lifetime += dt;
+
+        // Reset raindrop if it hits the ground or lives too long
+        if (drop.position.y < 0.0f || drop.lifetime > 5.0f) {
+            drop.position = Vector3(
+                (float)(rand() % (int)heightmapSize.x),
+                2000.0f + (float)(rand() % 500),
+                (float)(rand() % (int)heightmapSize.z)
+            );
+            drop.velocity = 500.0f + (float)(rand() % 200);
+            drop.lifetime = 0.0f;
+        }
+    }
+}
+
+void Renderer::DrawRain() {
+    if (!rainEnabled) {
+        std::cout << "Rain disabled\n";
+        return;
+    }
+
+    if (!rainShader->LoadSuccess()) {
+        std::cout << "Rain shader failed to load\n";
+        return;
+    }
+
+    std::cout << "Drawing " << rainDrops.size() << " raindrops\n";
+
+    if (!rainEnabled || !rainShader->LoadSuccess()) return;
+
+    BindShader(rainShader);
+
+    // Set up rain rendering state
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDepthMask(GL_FALSE);
+    glDisable(GL_CULL_FACE);
+
+    // Bind rain texture
+    glUniform1i(glGetUniformLocation(rainShader->GetProgram(), "diffuseTex"), 0);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, rainTexture);
+
+    // Set rain color (light blue-white with transparency)
+    Vector4 rainColor = Vector4(0.9f, 0.95f, 1.0f, 0.4f);
+    glUniform4fv(glGetUniformLocation(rainShader->GetProgram(), "rainColor"), 1, (float*)&rainColor);
+
+    // Update shader matrices for rain
+    viewMatrix = camera->BuildViewMatrix();
     UpdateShaderMatrices();
 
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_BLEND);
+    // Draw each raindrop
+    for (const auto& drop : rainDrops) {
+        // Simple translation matrix with elongated scale for rain streaks
+        modelMatrix = Matrix4::Translation(drop.position) *
+            Matrix4::Scale(Vector3(1.5f, 25.0f, 1.5f)); // Tall and thin for rain effect
 
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, combinedTex);
-    glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
+        UpdateShaderMatrices();
+        rainParticles->Draw();
+    }
 
-    // If your blur shader needs this uniform, set it to disable blurring
-    glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "isVertical"), 0);
-
-    quad->Draw();
-
-    glEnable(GL_DEPTH_TEST);
-    glEnable(GL_BLEND);
-    glDisable(GL_SCISSOR_TEST);
-
-    // Restore original camera
-    camera = originalCamera;
+    // Restore rendering state
+    glDepthMask(GL_TRUE);
+    glEnable(GL_CULL_FACE);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }

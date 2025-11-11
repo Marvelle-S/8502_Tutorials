@@ -20,6 +20,8 @@ public:
     void ToggleSplitScreen();
     void ToggleActiveCamera();
     Camera* GetActiveCamera();
+    void ToggleFog();
+    void ToggleRain();
 
 protected:
     void DrawSkybox();
@@ -33,6 +35,10 @@ protected:
 
     void DrawNode(SceneNodeUpdated* n);  // Add this
     void UpdateNodeTextures(SceneNodeUpdated* node);  // Add this helper
+
+    
+    void UpdateRain(float dt);
+    void DrawRain();
 
     // Scene Graph
     SceneNodeUpdated* root;  // Add this
@@ -82,4 +88,24 @@ protected:
     bool independentCameraControl; // Toggle which camera to control
 
     void RenderViewport(Camera* cam, int x, int y, int w, int h);
+
+    bool fogEnabled;
+    Vector4 fogColor;
+    float fogDensity;
+    float fogStart;
+    float fogEnd;
+
+    // Rain parameters
+    bool rainEnabled;
+    Mesh* rainParticles;
+    Shader* rainShader;
+    GLuint rainTexture;
+
+    struct RainDrop {
+        Vector3 position;
+        float velocity;
+        float lifetime;
+    };
+    std::vector<RainDrop> rainDrops;
+    static const int MAX_RAIN_DROPS = 2000;
 };

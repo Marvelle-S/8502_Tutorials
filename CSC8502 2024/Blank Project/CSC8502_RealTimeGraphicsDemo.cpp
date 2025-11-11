@@ -40,6 +40,14 @@ int main() {
         if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_C)) {
             renderer.ToggleActiveCamera();
         }
+        // In your window update/input handling:
+        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_F)) {
+            renderer.ToggleFog();
+        }
+
+        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_R)) {
+            renderer.ToggleRain();
+        }
 
         // Update scene (this handles camera updates internally)
         renderer.UpdateScene(dt);
