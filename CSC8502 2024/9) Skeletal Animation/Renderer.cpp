@@ -14,7 +14,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     shader = new Shader("SkinningVertex.glsl", "TexturedFragment.glsl");
     if (!shader->LoadSuccess()) return;
 
-    mesh = Mesh::LoadFromMeshFile("Role_T.msh");
+    mesh = Mesh::LoadFromMeshFile("Cone.msh");
     anim = new MeshAnimation("Role_T.anm");
     material = new MeshMaterial("Role_T.mat");
 

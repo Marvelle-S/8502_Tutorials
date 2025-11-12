@@ -4,9 +4,13 @@
 #include "../nclgl/Camera.h"
 #include "../nclgl/Light.h"
 #include "../nclgl/HeightMap.h"
-#include "../nclgl/SceneNodeUpdated.h"  // Add this
+#include "../nclgl/SceneNodeUpdated.h"
 
 const int LIGHT_NUM = 32;
+
+class MeshAnimation;
+class MeshMaterial;
+class SceneNodeUpdated;
 
 class Renderer : public OGLRenderer {
 public:
@@ -49,6 +53,7 @@ protected:
     Shader* combineShader;
     Shader* skyboxShader;
     Shader* blurShader;
+    Shader* birdShader;
 
     GLuint bufferFBO;
     GLuint bufferColourTex;
@@ -108,4 +113,22 @@ protected:
     };
     std::vector<RainDrop> rainDrops;
     static const int MAX_RAIN_DROPS = 2000;
+
+    // Bird animation members
+    Mesh* birdMesh;
+    MeshAnimation* birdAnim;
+    MeshMaterial* birdMaterial;
+    std::vector<GLuint> birdTextures;
+    unsigned int birdCurrentFrame;
+    float birdFrameTime;
+
+    struct Bird {
+        SceneNodeUpdated* node; // Can remove this if you want
+        Vector3 position;       // ADD THIS
+        float angle;
+        float height;
+        float radius;
+        float speed;
+    };
+    std::vector<Bird> birds;
 };

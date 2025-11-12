@@ -2,11 +2,15 @@
 #include "../nclgl/HeightMap.h"
 #include "../nclgl/Camera.h"
 #include "../nclgl/Light.h"
+#include "../nclgl/MeshAnimation.h"
+#include "../nclgl/MeshMaterial.h"
+
 
 Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     sphere = Mesh::LoadFromMeshFile("Sphere.msh");
     castle = Mesh::LoadFromMeshFile("Castle.msh");
     if (!castle) return;
+    
 
     quad = Mesh::GenerateQuad();
     heightMap = new HeightMap(TEXTUREDIR"NoiseUpdated.png");
@@ -18,6 +22,56 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     // SCENE GRAPH SETUP
     root = new SceneNodeUpdated();  // Create root node
+
+    // Load bird mesh and animation
+    birdMesh = Mesh::LoadFromMeshFile("Bird.msh");
+    birdAnim = new MeshAnimation("Bird.anm");
+    birdMaterial = new MeshMaterial("Bird.mat");
+
+    if (birdMesh && birdAnim && birdMaterial) {
+        // Load bird textures (using castle texture as placeholder for now)
+        for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
+            birdTextures.emplace_back(castleTex);
+        }
+
+        birdCurrentFrame = 0;
+        birdFrameTime = 0.0f;
+
+        // Center on castle instead of heightmap center
+        Vector3 castlePos = heightmapSize * Vector3(0.6f, 0.9f, 0.55f);
+
+        for (int i = 0; i < 3; ++i) {
+            Bird bird;
+            bird.angle = (i * 120.0f) * (PI / 180.0f);
+            bird.height = 1400.0f + (i * 50.0f); // Relative to castle
+            bird.radius = 1500.0f; // Smaller radius around castle
+            bird.speed = 0.3f + (i * 0.15f);
+
+            // DON'T create a scene node - just store the transform
+            bird.node = nullptr; // We don't need this anymore
+
+            // Calculate initial position
+            bird.position = castlePos + Vector3(
+                bird.radius * cos(bird.angle),
+                bird.height,
+                bird.radius * sin(bird.angle)
+            );
+
+            birds.push_back(bird);
+        }
+
+        std::cout << "Bird mesh loaded: YES" << std::endl;
+        std::cout << "Bird joint count: " << birdMesh->GetJointCount() << std::endl;
+        std::cout << "Number of birds created: " << birds.size() << std::endl;
+        std::cout << "Castle position: " << castlePos.x << ", " << castlePos.y << ", " << castlePos.z << std::endl;
+        for (size_t i = 0; i < birds.size(); i++) {
+            std::cout << "Bird " << i << " initial position: "
+                << birds[i].position.x << ", "
+                << birds[i].position.y << ", "
+                << birds[i].position.z << std::endl;
+        }
+    }
+
 
     SceneNodeUpdated* terrainNode = new SceneNodeUpdated(heightMap, earthTex, earthBump);
     terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0)));
@@ -131,6 +185,8 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     combineShader = new Shader("combinevert.glsl", "combineFragPlus.glsl");
     skyboxShader = new Shader("skyboxVertex.glsl", "skyboxFragment.glsl");
     blurShader = new Shader("TexturedVertex.glsl", "processfrag.glsl");
+    birdShader = new Shader("SkinningVertex.glsl", "SkinningFragment.glsl");
+
 
     if (!blurShader->LoadSuccess()) {
         std::cerr << "Failed to load blur shader!\n";
@@ -241,13 +297,18 @@ Renderer::~Renderer(void) {
     delete blurShader;
     delete camera2;
 
-    delete root;  // This deletes the entire scene graph including nodes
-    // Don't delete heightMap or castle - they're owned by scene nodes now
+    delete root; 
 
     delete camera;
     delete sphere;
     delete quad;
     delete[] pointLights;
+
+    delete birdMesh;
+    delete birdAnim;
+    delete birdMaterial;
+    delete birdShader;
+
 
     delete rainShader;
     delete rainParticles;
@@ -300,6 +361,30 @@ void Renderer::UpdateScene(float dt) {
         camera2->UpdateCamera(dt);
     }
     root->Update(dt);
+
+    if (birdAnim) {
+        birdFrameTime -= dt;
+        while (birdFrameTime < 0.0f) {
+            birdCurrentFrame = (birdCurrentFrame + 1) % birdAnim->GetFrameCount();
+            birdFrameTime += 1.0f / birdAnim->GetFrameRate();
+        }
+
+        Vector3 heightmapSize = heightMap->GetHeightmapSize();
+        Vector3 castlePos = heightmapSize * Vector3(0.6f, 0.9f, 0.55f);
+
+        for (auto& bird : birds) {
+            bird.angle += bird.speed * dt;
+
+            // Update position directly
+            bird.position = castlePos + Vector3(
+                bird.radius * cos(bird.angle),
+                bird.height,
+                bird.radius * sin(bird.angle)
+            );
+        }
+    }
+
+
     
     // Update rain
     if (rainEnabled) {
@@ -416,9 +501,6 @@ void Renderer::DrawSkybox() {
     BindShader(skyboxShader);
 
     viewMatrix = camera->BuildViewMatrix();
-    // Don't recalculate projMatrix here - use the one set in RenderViewport
-    // projMatrix = Matrix4::Perspective(1.0f, 10000.0f,
-    //     (float)width / (float)height, 45.0f);
 
     UpdateShaderMatrices();
 
@@ -499,10 +581,48 @@ void Renderer::FillBuffers() {
     viewMatrix = camera->BuildViewMatrix();
     UpdateShaderMatrices();
 
+    // Draw static scene nodes (terrain and castle)
     DrawNode(root);
+
+    // Draw animated birds with skinning shader
+    // Draw animated birds with skinning shader
+    if (birdMesh && birdAnim && birdShader && birdShader->LoadSuccess()) {
+        BindShader(birdShader);
+
+        glUniform1i(glGetUniformLocation(birdShader->GetProgram(), "diffuseTex"), 0);
+
+        std::vector<Matrix4> frameMatrices;
+        const Matrix4* invBindPose = birdMesh->GetInverseBindPose();
+        const Matrix4* frameData = birdAnim->GetJointData(birdCurrentFrame);
+
+        for (unsigned int i = 0; i < birdMesh->GetJointCount(); ++i) {
+            frameMatrices.emplace_back(frameData[i] * invBindPose[i]);
+        }
+
+        int j = glGetUniformLocation(birdShader->GetProgram(), "joints");
+        glUniformMatrix4fv(j, frameMatrices.size(), false, (float*)frameMatrices.data());
+
+        // Draw each bird
+        for (const auto& bird : birds) {
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, castleTex);
+
+            // Calculate rotation to face direction of movement
+            float facing = bird.angle + (PI / 2.0f);
+
+            // Create transform directly from position
+            modelMatrix = Matrix4::Translation(bird.position) *
+                Matrix4::Rotation(facing * (180.0f / PI), Vector3(0, 1, 0)) *
+                Matrix4::Scale(Vector3(100.0f, 100.0f, 100.0f));
+
+            UpdateShaderMatrices();
+            birdMesh->Draw();
+        }
+    }
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
+
 
 
 
@@ -746,7 +866,7 @@ void Renderer::DrawNode(SceneNodeUpdated* n) {
     // Recursively draw all children
     for (std::vector<SceneNodeUpdated*>::const_iterator i = n->GetChildIteratorStart();
         i != n->GetChildIteratorEnd(); ++i) {
-        DrawNode(*i);
+        DrawNode(*i); 
     }
 }
 
