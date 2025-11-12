@@ -6,7 +6,7 @@
 #include "../nclgl/HeightMap.h"
 #include "../nclgl/SceneNodeUpdated.h"
 
-const int LIGHT_NUM = 32;
+const int LIGHT_NUM = 32*2;
 
 class MeshAnimation;
 class MeshMaterial;
@@ -82,7 +82,10 @@ protected:
 
     int POST_PASSES = 1;
 
-    Camera* camera2;                  bool splitScreenEnabled;          int activeCamera;                 bool independentCameraControl; 
+    Camera* camera2;                  
+    bool splitScreenEnabled;          
+    int activeCamera;                 
+    bool independentCameraControl; 
     void RenderViewport(Camera* cam, int x, int y, int w, int h);
 
     bool fogEnabled;

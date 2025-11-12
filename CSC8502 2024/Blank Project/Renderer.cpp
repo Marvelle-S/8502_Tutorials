@@ -20,8 +20,8 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-        root = new SceneNodeUpdated();  
-        birdMesh = Mesh::LoadFromMeshFile("Bird.msh");
+    root = new SceneNodeUpdated();  
+    birdMesh = Mesh::LoadFromMeshFile("Bird.msh");
     birdAnim = new MeshAnimation("Bird.anm");
     birdMaterial = new MeshMaterial("Bird.mat");
 
@@ -714,11 +714,11 @@ void Renderer::TimeSkip(bool skip) {
     timeskipActive = skip; 
     if (skip) {
         earthTex = SOIL_load_OGL_texture(
-            TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
+            TEXTUREDIR"RedRocks.JPG", SOIL_LOAD_AUTO,
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
         earthBump = SOIL_load_OGL_texture(
-            TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+            TEXTUREDIR"RedRocksN.JPG", SOIL_LOAD_AUTO,
             SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
         castleTex = SOIL_load_OGL_texture(
@@ -745,11 +745,11 @@ void Renderer::TimeSkip(bool skip) {
 
 void Renderer::SetStartTexture() {
     earthTex = SOIL_load_OGL_texture(
-        TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
+        TEXTUREDIR"Forest.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
     earthBump = SOIL_load_OGL_texture(
-        TEXTUREDIR"GrassMudNormal.JPG", SOIL_LOAD_AUTO,
+        TEXTUREDIR"ForestN.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
     castleTex = SOIL_load_OGL_texture(
