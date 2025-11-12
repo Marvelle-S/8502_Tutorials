@@ -37,18 +37,13 @@ protected:
     void SetStartTexture();
     void GenerateScreenTexture(GLuint& into, bool depth = false);
 
-    void DrawNode(SceneNodeUpdated* n);  // Add this
-    void UpdateNodeTextures(SceneNodeUpdated* node);  // Add this helper
-
+    void DrawNode(SceneNodeUpdated* n);      void UpdateNodeTextures(SceneNodeUpdated* node);  
     
     void UpdateRain(float dt);
     void DrawRain();
 
-    // Scene Graph
-    SceneNodeUpdated* root;  // Add this
-
-    // Existing members...
-    Shader* sceneShader;
+        SceneNodeUpdated* root;  
+        Shader* sceneShader;
     Shader* pointlightShader;
     Shader* combineShader;
     Shader* skyboxShader;
@@ -87,11 +82,7 @@ protected:
 
     int POST_PASSES = 1;
 
-    Camera* camera2;              // Second camera
-    bool splitScreenEnabled;      // Toggle split screen on/off
-    int activeCamera;             // 0 = camera1, 1 = camera2
-    bool independentCameraControl; // Toggle which camera to control
-
+    Camera* camera2;                  bool splitScreenEnabled;          int activeCamera;                 bool independentCameraControl; 
     void RenderViewport(Camera* cam, int x, int y, int w, int h);
 
     bool fogEnabled;
@@ -100,8 +91,7 @@ protected:
     float fogStart;
     float fogEnd;
 
-    // Rain parameters
-    bool rainEnabled;
+        bool rainEnabled;
     Mesh* rainParticles;
     Shader* rainShader;
     GLuint rainTexture;
@@ -114,8 +104,7 @@ protected:
     std::vector<RainDrop> rainDrops;
     static const int MAX_RAIN_DROPS = 2000;
 
-    // Bird animation members
-    Mesh* birdMesh;
+        Mesh* birdMesh;
     MeshAnimation* birdAnim;
     MeshMaterial* birdMaterial;
     std::vector<GLuint> birdTextures;
@@ -123,12 +112,12 @@ protected:
     float birdFrameTime;
 
     struct Bird {
-        SceneNodeUpdated* node; // Can remove this if you want
-        Vector3 position;       // ADD THIS
-        float angle;
+        SceneNodeUpdated* node;         Vector3 position;               float angle;
         float height;
         float radius;
         float speed;
     };
+
+    bool timeskipActive = false;
     std::vector<Bird> birds;
 };

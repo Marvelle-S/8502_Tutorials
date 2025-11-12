@@ -43,6 +43,7 @@ public:
     void PrintCameraPosition();
     void SetTrackPoints(const std::vector<CameraKeyframe>& points);
     void SetTrackSpeed(float speed) { trackSpeed = speed; }
+    bool timeFlip = false;
 
 protected:
     std::vector<CameraKeyframe> trackPoints;

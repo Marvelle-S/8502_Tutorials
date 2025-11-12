@@ -18,8 +18,7 @@ int main() {
     while (w.UpdateWindow() && !Window::GetKeyboard()->KeyDown(KEYBOARD_ESCAPE)) {
         float dt = w.GetTimer()->GetTimeDeltaSeconds();
 
-        // Handle input
-        if (Window::GetKeyboard()->KeyDown(KEYBOARD_F5)) {
+                if (Window::GetKeyboard()->KeyDown(KEYBOARD_F5)) {
             Shader::ReloadAllShaders();
         }
         if (Window::GetKeyboard()->KeyDown(KEYBOARD_UP)) {
@@ -40,8 +39,7 @@ int main() {
         if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_C)) {
             renderer.ToggleActiveCamera();
         }
-        // In your window update/input handling:
-        if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_F)) {
+                if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_F)) {
             renderer.ToggleFog();
         }
 
@@ -49,8 +47,7 @@ int main() {
             renderer.ToggleRain();
         }
 
-        // Update scene (this handles camera updates internally)
-        renderer.UpdateScene(dt);
+                renderer.UpdateScene(dt);
         renderer.RenderScene();
         renderer.SwapBuffers();
     }

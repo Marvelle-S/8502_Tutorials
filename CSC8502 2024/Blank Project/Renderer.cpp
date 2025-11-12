@@ -20,23 +20,17 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
-    // SCENE GRAPH SETUP
-    root = new SceneNodeUpdated();  // Create root node
-
-    // Load bird mesh and animation
-    birdMesh = Mesh::LoadFromMeshFile("Bird.msh");
+        root = new SceneNodeUpdated();  
+        birdMesh = Mesh::LoadFromMeshFile("Bird.msh");
     birdAnim = new MeshAnimation("Bird.anm");
     birdMaterial = new MeshMaterial("Bird.mat");
 
     if (birdMesh && birdAnim && birdMaterial) {
-        // Load bird textures (using castle texture as placeholder for now)
-        // Load bird textures from material file
-        for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
+                        for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
             const MeshMaterialEntry* matEntry = birdMaterial->GetMaterialForLayer(i);
             if (!matEntry) {
                 std::cerr << "Warning: No material entry for bird submesh " << i << std::endl;
-                birdTextures.emplace_back(0); // Push placeholder
-                continue;
+                birdTextures.emplace_back(0);                 continue;
             }
 
             const std::string* filename = nullptr;
@@ -62,21 +56,15 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         birdCurrentFrame = 0;
         birdFrameTime = 0.0f;
 
-        // Center on castle instead of heightmap center
-        Vector3 castlePos = heightmapSize * Vector3(0.6f, 0.9f, 0.55f);
+                Vector3 castlePos = heightmapSize * Vector3(0.6f, 0.9f, 0.55f);
 
         for (int i = 0; i < 3; ++i) {
             Bird bird;
             bird.angle = (i * 120.0f) * (PI / 180.0f);
-            bird.height = 1400.0f + (i * 50.0f); // Relative to castle
-            bird.radius = 1500.0f; // Smaller radius around castle
-            bird.speed = 0.3f + (i * 0.15f);
+            bird.height = 1400.0f + (i * 50.0f);             bird.radius = 1500.0f;             bird.speed = 0.3f + (i * 0.15f);
 
-            // DON'T create a scene node - just store the transform
-            bird.node = nullptr; // We don't need this anymore
-
-            // Calculate initial position
-            bird.position = castlePos + Vector3(
+                        bird.node = nullptr; 
+                        bird.position = castlePos + Vector3(
                 bird.radius * cos(bird.angle),
                 bird.height,
                 bird.radius * sin(bird.angle)
@@ -102,8 +90,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     terrainNode->SetTransform(Matrix4::Translation(Vector3(0, 0, 0)));
     root->AddChild(terrainNode);
 
-    // Castle node with textures
-    SceneNodeUpdated* castleNode = new SceneNodeUpdated(castle, castleTex, castleBump);
+        SceneNodeUpdated* castleNode = new SceneNodeUpdated(castle, castleTex, castleBump);
     castleNode->SetTransform(Matrix4::Translation(heightmapSize * Vector3(0.6f, 0.9f, 0.55f)));
     castleNode->SetModelScale(Vector3(30.0f, 30.0f, 30.0f));
     root->AddChild(castleNode);
@@ -114,13 +101,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
     activeCamera = 0;
     independentCameraControl = true;
 
-    //std::vector<Camera::CameraKeyframe> cameraTrackA = {
-    //Camera::CameraKeyframe(Vector3(0, 10, 0), 0.0f, 0.0f),      // forward
-    //Camera::CameraKeyframe(Vector3(50, 15, 50), -10.0f, 45.0f), // downright
-    //Camera::CameraKeyframe(Vector3(100, 10, 0), 5.0f, 90.0f),   // slightly up-right
-    //Camera::CameraKeyframe(Vector3(50, 5, -50), 0.0f, 180.0f)   // back
-    //};
-    std::vector<Camera::CameraKeyframe> cameraTrackB = {
+                            std::vector<Camera::CameraKeyframe> cameraTrackB = {
         Camera::CameraKeyframe(Vector3(-322.442, 920.687, 4471.43), 5.96986f, 283.631f),
         Camera::CameraKeyframe(Vector3(2843, 3167.5, 712.025), -33.0126f, 200.95f),
         Camera::CameraKeyframe(Vector3(8370.58f, 1450.68f, 2067.68f), -9.38f, 115.21f),
@@ -144,22 +125,18 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         l.SetRadius(900.0f + (rand() % 250));
     }
 
-    // Initialize fog
-    fogEnabled = false;
-    fogColor = Vector4(0.7f, 0.7f, 0.8f, 1.0f); // Grayish fog
-    fogDensity = 0.0005f;
+        fogEnabled = false;
+    fogColor = Vector4(0.7f, 0.7f, 0.8f, 1.0f);     fogDensity = 0.0005f;
     fogStart = 1000.0f;
     fogEnd = 5000.0f;
 
-    // Initialize rain
-    rainEnabled = false;
+        rainEnabled = false;
     rainShader = new Shader("rainVertex.glsl", "rainFragment.glsl");
 
     if (rainShader->LoadSuccess()) {
         rainParticles = Mesh::GenerateQuad();
 
-        // Create a rain streak texture (vertical line)
-        const int texWidth = 4;
+                const int texWidth = 4;
         const int texHeight = 16;
         unsigned char rainTexData[texWidth * texHeight * 4];
 
@@ -167,16 +144,10 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
             for (int x = 0; x < texWidth; x++) {
                 int index = (y * texWidth + x) * 4;
 
-                // Create a vertical gradient that's brighter in the middle
-                float horizontalFade = 1.0f - abs(x - texWidth / 2.0f) / (texWidth / 2.0f);
-                float verticalFade = 1.0f - (float)y / texHeight; // Fade towards bottom
-                float alpha = horizontalFade * verticalFade * 255.0f;
+                                float horizontalFade = 1.0f - abs(x - texWidth / 2.0f) / (texWidth / 2.0f);
+                float verticalFade = 1.0f - (float)y / texHeight;                 float alpha = horizontalFade * verticalFade * 255.0f;
 
-                rainTexData[index + 0] = 255; // R
-                rainTexData[index + 1] = 255; // G
-                rainTexData[index + 2] = 255; // B
-                rainTexData[index + 3] = (unsigned char)alpha; // A
-            }
+                rainTexData[index + 0] = 255;                 rainTexData[index + 1] = 255;                 rainTexData[index + 2] = 255;                 rainTexData[index + 3] = (unsigned char)alpha;             }
         }
 
         glGenTextures(1, &rainTexture);
@@ -188,8 +159,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-        // Initialize rain drops
-        Vector3 heightmapSize = heightMap->GetHeightmapSize();
+                Vector3 heightmapSize = heightMap->GetHeightmapSize();
         rainDrops.reserve(MAX_RAIN_DROPS);
 
         for (int i = 0; i < MAX_RAIN_DROPS; ++i) {
@@ -218,8 +188,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
         return;
     }
 
-    // Two color buffers for ping-pong blur
-    for (int i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
         glGenTextures(1, &blurColourTex[i]);
         glBindTexture(GL_TEXTURE_2D, blurColourTex[i]);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -230,8 +199,7 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
             GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     }
 
-    // Create FBO for post-processing
-    glGenFramebuffers(1, &processFBO);
+        glGenFramebuffers(1, &processFBO);
     glBindFramebuffer(GL_FRAMEBUFFER, processFBO);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
 
@@ -380,6 +348,7 @@ void Renderer::GenerateScreenTexture(GLuint& into, bool depth) {
 void Renderer::UpdateScene(float dt) {
     if (independentCameraControl) {
         GetActiveCamera()->UpdateCamera(dt);
+
     }
     else {
         camera->UpdateCamera(dt);
@@ -400,8 +369,7 @@ void Renderer::UpdateScene(float dt) {
         for (auto& bird : birds) {
             bird.angle += bird.speed * dt;
 
-            // Update position directly
-            bird.position = castlePos + Vector3(
+                        bird.position = castlePos + Vector3(
                 bird.radius * cos(bird.angle),
                 bird.height,
                 bird.radius * sin(bird.angle)
@@ -411,8 +379,7 @@ void Renderer::UpdateScene(float dt) {
 
 
     
-    // Update rain
-    if (rainEnabled) {
+        if (rainEnabled) {
         UpdateRain(dt);
     }
 }
@@ -424,8 +391,7 @@ void Renderer::RenderScene() {
     if (splitScreenEnabled) {
         int halfHeight = height / 2;
 
-        // Top viewport
-        Camera* tempCamera = camera;
+                Camera* tempCamera = camera;
         camera = camera;
         projMatrix = Matrix4::Perspective(1.0f, 100000.0f, (float)width / (float)halfHeight, 45.0f);
         glViewport(0, 0, width, height);
@@ -441,8 +407,7 @@ void Renderer::RenderScene() {
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
         }
 
-        // ADD BLUR HERE if POST_PASSES > 0
-        if (POST_PASSES > 0) {
+                if (POST_PASSES > 0) {
             glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
             glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
             glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
@@ -463,8 +428,7 @@ void Renderer::RenderScene() {
                 GL_COLOR_BUFFER_BIT, GL_LINEAR);
         }
 
-        // Bottom viewport - same changes
-        camera = camera2;
+                camera = camera2;
         projMatrix = Matrix4::Perspective(1.0f, 100000.0f, (float)width / (float)halfHeight, 45.0f);
         glViewport(0, 0, width, height);
 
@@ -502,8 +466,7 @@ void Renderer::RenderScene() {
 
         camera = tempCamera;
 
-        // Dividing line
-        glDisable(GL_DEPTH_TEST);
+                glDisable(GL_DEPTH_TEST);
         glEnable(GL_SCISSOR_TEST);
         glScissor(0, halfHeight - 2, width, 4);
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
@@ -513,8 +476,7 @@ void Renderer::RenderScene() {
         glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
     }
     else {
-        // Single camera mode
-        RenderViewport(camera, 0, 0, width, height);
+                RenderViewport(camera, 0, 0, width, height);
     }
 }
 
@@ -539,39 +501,6 @@ void Renderer::DrawSkybox() {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-//void Renderer::DrawWater() {
-//    BindShader(reflectShader);
-//
-//    glUniform3fv(glGetUniformLocation(reflectShader->GetProgram(), "cameraPos"),
-//        1, (float*)&camera->GetPosition());
-//
-//    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "diffuseTex"), 0);
-//    glUniform1i(glGetUniformLocation(reflectShader->GetProgram(), "cubeTex"), 2);
-//
-//    glActiveTexture(GL_TEXTURE0);
-//    glBindTexture(GL_TEXTURE_2D, waterTex);
-//
-//    glActiveTexture(GL_TEXTURE2);
-//    glBindTexture(GL_TEXTURE_CUBE_MAP, cubeMap);
-//
-//    Vector3 hSize = heightMap->GetHeightmapSize(); // size of terrain
-//
-//
-//    // Model transform: center quad on terrain and rotate to horizontal
-//    modelMatrix = Matrix4::Translation(hSize * 0.5f) *
-//        Matrix4::Scale(hSize * 0.5f) *
-//        Matrix4::Rotation(90, Vector3(1, 0, 0));
-//
-//    // Texture animation
-//    textureMatrix = Matrix4::Translation(Vector3(waterCycle, 0.0f, waterCycle)) *
-//        Matrix4::Scale(Vector3(10, 10, 10)) *
-//        Matrix4::Rotation(waterRotate, Vector3(0, 0, 1));
-//
-//    UpdateShaderMatrices();
-//
-//    // Draw water quad
-//    quad->Draw();
-//}
 
 
 
@@ -584,8 +513,7 @@ void Renderer::FillBuffers() {
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "diffuseTex"), 0);
     glUniform1i(glGetUniformLocation(sceneShader->GetProgram(), "bumpTex"), 1);
 
-    // Set fog uniforms
-    GLuint fogEnabledLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogEnabled");
+        GLuint fogEnabledLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogEnabled");
     GLuint fogColorLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogColor");
     GLuint fogDensityLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogDensity");
     GLuint fogStartLoc = glGetUniformLocation(sceneShader->GetProgram(), "fogStart");
@@ -606,12 +534,9 @@ void Renderer::FillBuffers() {
     viewMatrix = camera->BuildViewMatrix();
     UpdateShaderMatrices();
 
-    // Draw static scene nodes (terrain and castle)
-    DrawNode(root);
+        DrawNode(root);
 
-    // Draw animated birds with skinning shader
-    // Draw animated birds with skinning shader
-    if (birdMesh && birdAnim && birdShader && birdShader->LoadSuccess()) {
+            if (birdMesh && birdAnim && birdShader && birdShader->LoadSuccess()) {
         BindShader(birdShader);
 
         glUniform1i(glGetUniformLocation(birdShader->GetProgram(), "diffuseTex"), 0);
@@ -627,25 +552,21 @@ void Renderer::FillBuffers() {
         int j = glGetUniformLocation(birdShader->GetProgram(), "joints");
         glUniformMatrix4fv(j, frameMatrices.size(), false, (float*)frameMatrices.data());
 
-        // Draw each bird
-        for (const auto& bird : birds) {
-            // Calculate rotation to face direction of movement
-            float facing = bird.angle + (PI / 2.0f);
+        if (!timeskipActive) {              for (const auto& bird : birds) {
+                float facing = bird.angle + (PI / 2.0f);
+                modelMatrix = Matrix4::Translation(bird.position) *
+                    Matrix4::Rotation(facing * (180.0f / PI), Vector3(0, 1, 0)) *
+                    Matrix4::Scale(Vector3(100.0f, 100.0f, 100.0f));
+                UpdateShaderMatrices();
 
-            // Create transform directly from position
-            modelMatrix = Matrix4::Translation(bird.position) *
-                Matrix4::Rotation(facing * (180.0f / PI), Vector3(0, 1, 0)) *
-                Matrix4::Scale(Vector3(100.0f, 100.0f, 100.0f));
-
-            UpdateShaderMatrices();
-
-            // Draw each submesh with its corresponding texture
-            for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
-                glActiveTexture(GL_TEXTURE0);
-                glBindTexture(GL_TEXTURE_2D, birdTextures[i]);
-                birdMesh->DrawSubMesh(i);
+                for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
+                    glActiveTexture(GL_TEXTURE0);
+                    glBindTexture(GL_TEXTURE_2D, birdTextures[i]);
+                    birdMesh->DrawSubMesh(i);
+                }
             }
         }
+
     }
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -697,9 +618,7 @@ void Renderer::DrawPointLights() {
 }
 
 void Renderer::CombineBuffers() {
-    glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);  // Changed from 0
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  // Clear the buffer
-
+    glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);      glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);  
     BindShader(combineShader);
 
     modelMatrix.ToIdentity();
@@ -707,13 +626,11 @@ void Renderer::CombineBuffers() {
     projMatrix.ToIdentity();
     UpdateShaderMatrices();
 
-    // Terrain color
-    glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseTex"), 0);
+        glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseTex"), 0);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, bufferColourTex);
 
-    // Lighting
-    glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseLight"), 1);
+        glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "diffuseLight"), 1);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, lightDiffuseTex);
 
@@ -721,20 +638,17 @@ void Renderer::CombineBuffers() {
     glActiveTexture(GL_TEXTURE2);
     glBindTexture(GL_TEXTURE_2D, lightSpecularTex);
 
-    // Skybox background
-    glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "skyboxTex"), 3);
+        glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "skyboxTex"), 3);
     glActiveTexture(GL_TEXTURE3);
     glBindTexture(GL_TEXTURE_2D, skyboxTex);
 
-    // Depth buffer to know where to show skybox
-    glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "depthTex"), 4);
+        glUniform1i(glGetUniformLocation(combineShader->GetProgram(), "depthTex"), 4);
     glActiveTexture(GL_TEXTURE4);
     glBindTexture(GL_TEXTURE_2D, bufferDepthTex);
 
     glDisable(GL_CULL_FACE);
     quad->Draw();
-    glEnable(GL_CULL_FACE);  // Re-enable after drawing
-
+    glEnable(GL_CULL_FACE);  
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
@@ -751,16 +665,13 @@ void Renderer::DrawPostProcess() {
     glActiveTexture(GL_TEXTURE0);
     glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "sceneTex"), 0);
 
-    // Ping-pong between the two textures
-    for (int i = 0; i < POST_PASSES; ++i) {
-        // Horizontal pass
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[1], 0);
+        for (int i = 0; i < POST_PASSES; ++i) {
+                glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[1], 0);
         glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "isVertical"), 0);
         glBindTexture(GL_TEXTURE_2D, blurColourTex[0]);
         quad->Draw();
 
-        // Vertical pass
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
+                glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, blurColourTex[0], 0);
         glUniform1i(glGetUniformLocation(blurShader->GetProgram(), "isVertical"), 1);
         glBindTexture(GL_TEXTURE_2D, blurColourTex[1]);
         quad->Draw();
@@ -774,8 +685,7 @@ void Renderer::PresentScene() {
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    BindShader(blurShader); // or a simple textured shader
-    modelMatrix.ToIdentity();
+    BindShader(blurShader);     modelMatrix.ToIdentity();
     viewMatrix.ToIdentity();
     projMatrix.ToIdentity();
     UpdateShaderMatrices();
@@ -801,6 +711,7 @@ void Renderer::BlurControl(bool increase) {
 }
 
 void Renderer::TimeSkip(bool skip) {
+    timeskipActive = skip; 
     if (skip) {
         earthTex = SOIL_load_OGL_texture(
             TEXTUREDIR"GrassMud.JPG", SOIL_LOAD_AUTO,
@@ -828,9 +739,9 @@ void Renderer::TimeSkip(bool skip) {
         SetStartTexture();
     }
 
-    // Update scene node textures
     UpdateNodeTextures(root);
 }
+
 
 void Renderer::SetStartTexture() {
     earthTex = SOIL_load_OGL_texture(
@@ -849,8 +760,7 @@ void Renderer::SetStartTexture() {
         TEXTUREDIR"RockyNormal.JPG", SOIL_LOAD_AUTO,
         SOIL_CREATE_NEW_ID, SOIL_FLAG_MIPMAPS);
 
-    // === CUBEMAP ADDITION ===
-    cubeMap = SOIL_load_OGL_cubemap(
+        cubeMap = SOIL_load_OGL_cubemap(
         TEXTUREDIR"rusted_west.jpg", TEXTUREDIR"rusted_east.jpg",
         TEXTUREDIR"rusted_up.jpg", TEXTUREDIR"rusted_down.jpg",
         TEXTUREDIR"rusted_south.jpg", TEXTUREDIR"rusted_north.jpg",
@@ -875,34 +785,31 @@ void Renderer::SetStartTexture() {
 void Renderer::DrawNode(SceneNodeUpdated* n) {
     if (!n) return;
 
+        if (timeskipActive && n->GetMesh() == castle)
+        return;
+
     if (n->GetMesh()) {
-        // Bind this node's textures
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, n->GetTexture());
-
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, n->GetBumpTexture());
 
-        // Set model matrix with world transform and scale
         modelMatrix = n->GetWorldTransform() * Matrix4::Scale(n->GetModelScale());
         UpdateShaderMatrices();
 
-        // Draw the mesh
         n->Draw(*this);
     }
 
-    // Recursively draw all children
-    for (std::vector<SceneNodeUpdated*>::const_iterator i = n->GetChildIteratorStart();
-        i != n->GetChildIteratorEnd(); ++i) {
-        DrawNode(*i); 
+    for (auto i = n->GetChildIteratorStart(); i != n->GetChildIteratorEnd(); ++i) {
+        DrawNode(*i);
     }
 }
+
 
 void Renderer::UpdateNodeTextures(SceneNodeUpdated* node) {
     if (!node) return;
 
-    // Update textures based on mesh type
-    if (node->GetMesh() == heightMap) {
+        if (node->GetMesh() == heightMap) {
         node->SetTexture(earthTex);
         node->SetBumpTexture(earthBump);
     }
@@ -911,8 +818,7 @@ void Renderer::UpdateNodeTextures(SceneNodeUpdated* node) {
         node->SetBumpTexture(castleBump);
     }
 
-    // Recursively update children
-    for (std::vector<SceneNodeUpdated*>::const_iterator i = node->GetChildIteratorStart();
+        for (std::vector<SceneNodeUpdated*>::const_iterator i = node->GetChildIteratorStart();
         i != node->GetChildIteratorEnd(); ++i) {
         UpdateNodeTextures(*i);
     }
@@ -940,32 +846,26 @@ void Renderer::RenderViewport(Camera* cam, int x, int y, int w, int h) {
     glViewport(0, 0, width, height);
     glDisable(GL_SCISSOR_TEST);
 
-    // Render pipeline
-    DrawSkybox();
+        DrawSkybox();
     FillBuffers();
     DrawPointLights();
     CombineBuffers();
 
-    // ADD RAIN RENDERING HERE
-    if (rainEnabled) {
+        if (rainEnabled) {
         glBindFramebuffer(GL_FRAMEBUFFER, combinedFBO);
         DrawRain();
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
 
-    // Apply blur post-processing if needed
-    if (POST_PASSES > 0) {
-        // Copy combined result to blur input
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
+        if (POST_PASSES > 0) {
+                glBindFramebuffer(GL_READ_FRAMEBUFFER, combinedFBO);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, processFBO);
         glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
             GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
-        // Apply blur
-        DrawPostProcess();
+                DrawPostProcess();
 
-        // Use blurred result for presentation
-        glEnable(GL_SCISSOR_TEST);
+                glEnable(GL_SCISSOR_TEST);
         glScissor(x, y, w, h);
         glViewport(x, y, w, h);
 
@@ -984,8 +884,7 @@ void Renderer::RenderViewport(Camera* cam, int x, int y, int w, int h) {
         glEnable(GL_DEPTH_TEST);
     }
     else {
-        // No blur - just present combined texture directly
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+                glBindFramebuffer(GL_FRAMEBUFFER, 0);
         glEnable(GL_SCISSOR_TEST);
         glScissor(x, y, w, h);
         glViewport(x, y, w, h);
@@ -1020,12 +919,10 @@ void Renderer::UpdateRain(float dt) {
     Vector3 heightmapSize = heightMap->GetHeightmapSize();
 
     for (auto& drop : rainDrops) {
-        // Update position
-        drop.position.y -= drop.velocity * dt;
+                drop.position.y -= drop.velocity * dt;
         drop.lifetime += dt;
 
-        // Reset raindrop if it hits the ground or lives too long
-        if (drop.position.y < 0.0f || drop.lifetime > 5.0f) {
+                if (drop.position.y < 0.0f || drop.lifetime > 5.0f) {
             drop.position = Vector3(
                 (float)(rand() % (int)heightmapSize.x),
                 2000.0f + (float)(rand() % 500),
@@ -1054,37 +951,29 @@ void Renderer::DrawRain() {
 
     BindShader(rainShader);
 
-    // Set up rain rendering state
-    glEnable(GL_BLEND);
+        glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDepthMask(GL_FALSE);
     glDisable(GL_CULL_FACE);
 
-    // Bind rain texture
-    glUniform1i(glGetUniformLocation(rainShader->GetProgram(), "diffuseTex"), 0);
+        glUniform1i(glGetUniformLocation(rainShader->GetProgram(), "diffuseTex"), 0);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, rainTexture);
 
-    // Set rain color (light blue-white with transparency)
-    Vector4 rainColor = Vector4(0.9f, 0.95f, 1.0f, 0.4f);
+        Vector4 rainColor = Vector4(0.9f, 0.95f, 1.0f, 0.4f);
     glUniform4fv(glGetUniformLocation(rainShader->GetProgram(), "rainColor"), 1, (float*)&rainColor);
 
-    // Update shader matrices for rain
-    viewMatrix = camera->BuildViewMatrix();
+        viewMatrix = camera->BuildViewMatrix();
     UpdateShaderMatrices();
 
-    // Draw each raindrop
-    for (const auto& drop : rainDrops) {
-        // Simple translation matrix with elongated scale for rain streaks
-        modelMatrix = Matrix4::Translation(drop.position) *
-            Matrix4::Scale(Vector3(1.5f, 25.0f, 1.5f)); // Tall and thin for rain effect
-
+        for (const auto& drop : rainDrops) {
+                modelMatrix = Matrix4::Translation(drop.position) *
+            Matrix4::Scale(Vector3(1.5f, 25.0f, 1.5f)); 
         UpdateShaderMatrices();
         rainParticles->Draw();
     }
 
-    // Restore rendering state
-    glDepthMask(GL_TRUE);
+        glDepthMask(GL_TRUE);
     glEnable(GL_CULL_FACE);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }

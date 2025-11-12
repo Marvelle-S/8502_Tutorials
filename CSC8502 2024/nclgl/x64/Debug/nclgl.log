@@ -1,32 +1,3 @@
-﻿  glad.c
-  Camera.cpp
+﻿  Camera.cpp
 C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\nclgl\Camera.cpp(29,17): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
-  ComputeShader.cpp
-  CubeRobot.cpp
-  Frustum.cpp
-  GameTimer.cpp
-  HeightMap.cpp
-C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\nclgl\HeightMap.cpp(26,57): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\nclgl\HeightMap.cpp(26,40): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\nclgl\HeightMap.cpp(27,48): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\nclgl\HeightMap.cpp(27,45): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-  Keyboard.cpp
-  Matrix2.cpp
-  Matrix3.cpp
-  Matrix4.cpp
-  Mesh.cpp
-  MeshAnimation.cpp
-  MeshMaterial.cpp
-  Mouse.cpp
-  OGLRenderer.cpp
-  Plane.cpp
-  Quaternion.cpp
-  SceneNode.cpp
-  SceneNodesUpdated.cpp
-  Shader.cpp
-  Generating Code...
-C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\nclgl\Mesh.cpp(516,1): warning C4715: 'Mesh::GetVertexIndicesForTri': not all control paths return a value
-  Compiling...
-  Window.cpp
-  Generating Code...
   nclgl.vcxproj -> C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\nclgl.lib
