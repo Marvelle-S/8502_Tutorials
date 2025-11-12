@@ -1,38 +1,30 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
+  "WorkspaceRootPath": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Meshes\\Bird.mat||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Meshes\\Bird.mat||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Meshes\\Role_T.mat||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Meshes\\Role_T.mat||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\c1022792\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{98D6B51B-CB0A-4389-ADC6-24082B967C3F}|nclgl\\nclgl.vcxproj|solutionrelative:nclgl\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{8274D442-89CD-4AC2-AA8E-A9FA621452ED}|Blank Project\\BlankProject.vcxproj|solutionrelative:Blank Project\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|C:\\Users\\Cetus\\Source\\Repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|solutionrelative:9) Skeletal Animation\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\TexturedFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\TexturedFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\TexturedFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\SkinningVertex.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Shaders\\SkinningFragment.glsl||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{9FB8682D-BD52-4B33-B37D-D6C2141B67DE}|9) Skeletal Animation\\Tutorial9.vcxproj|solutionrelative:9) Skeletal Animation\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,91 +34,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
-              "RelativeDocumentMoniker": "Blank Project\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
-              "RelativeToolTip": "Blank Project\\Renderer.cpp",
-              "ViewState": "AgIAACUAAAAAAAAAAAAAAC0AAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-12T00:06:56.291Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Renderer.h",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
-              "RelativeDocumentMoniker": "Blank Project\\Renderer.h",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.h",
-              "RelativeToolTip": "Blank Project\\Renderer.h",
-              "ViewState": "AgIAAGMAAAAAAAAAAAAAAIMAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-12T00:06:56.948Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Mesh.cpp",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.cpp",
-              "RelativeDocumentMoniker": "nclgl\\Mesh.cpp",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\nclgl\\Mesh.cpp",
-              "RelativeToolTip": "nclgl\\Mesh.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsCAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-12T00:28:12.356Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "TexturedFragment.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\TexturedFragment.glsl",
-              "RelativeDocumentMoniker": "Shaders\\TexturedFragment.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\TexturedFragment.glsl",
-              "RelativeToolTip": "Shaders\\TexturedFragment.glsl",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-12T00:09:41.846Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "SkinningFragment.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningFragment.glsl",
-              "RelativeDocumentMoniker": "Shaders\\SkinningFragment.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningFragment.glsl",
-              "RelativeToolTip": "Shaders\\SkinningFragment.glsl",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-11T21:55:44.505Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "SkinningVertex.glsl",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl",
-              "RelativeDocumentMoniker": "Shaders\\SkinningVertex.glsl",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl",
-              "RelativeToolTip": "Shaders\\SkinningVertex.glsl",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-11-11T21:51:58.197Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
@@ -134,29 +50,78 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Renderer.cpp",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.cpp",
-              "RelativeDocumentMoniker": "9) Skeletal Animation\\Renderer.cpp",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.cpp",
-              "RelativeToolTip": "9) Skeletal Animation\\Renderer.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-11T20:22:00.656Z",
+              "DocumentIndex": 1,
+              "Title": "Role_T.mat",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Meshes\\Role_T.mat",
+              "RelativeDocumentMoniker": "Meshes\\Role_T.mat",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Meshes\\Role_T.mat",
+              "RelativeToolTip": "Meshes\\Role_T.mat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHMSURBVDhP1ZJNS9RRFMaf8WUd9RH6AC6CVu1q1SL6EH2KVn2ENhKBJZqZJVNmRVBa0gtZUVTQMokmSZ0cnZjRP3PnnPNrcf/jaC1b9cCBe\u002B7h8rycK/0LgMqF0ad4ILOQB\u002BpayCPKPhf8\u002BbKPIQ904thRBQhQIM0tfNLZUyMCRKCQNL/4UWdOjggqCpCE7i1\u002BUOX8xQXq2ztCkpBQyQhClOe/7ygJNfPwHe6\u002BV\u002BbO5N1XpOQUydktjLWtxJXqM7baxmbLqDeN918Kjp8\u002BxwBx0GBuEZKKDmp3Qh55ANL6tmu10VWjbZKkyvX7b6BMqSeLrDFnopwDRH8e2cr41E1pcn65L9\u002By5Im5lxQdp10Yv3aNlbUOY7NL1JvGxlZitZF48HantOC\u002Bx9515JlchNTcDW23Qo7K5EPfNl21ny6nki1crT5neHg4\u002B47eKvs2eudc\u002B2yAJqZnpbFbS5g7yZxOcpqtxPjtF7QKo9k2Gi3jc63D5Zkn/Ggkvm8mavXEndflFjxcQkpdVCRkMSAIBVKj5dpoutxDKH\u002ByrxumlXXrW7g0/Zgjhw/JzWTucncFA7Ju2ic/NDg4JLO8uh6uzVRVGZ16xOSN2QOD/wu/ARiP5TktSpAKAAAAAElFTkSuQmCC",
+              "WhenOpened": "2025-11-12T13:53:46.561Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Renderer.h",
-              "DocumentMoniker": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.h",
-              "RelativeDocumentMoniker": "9) Skeletal Animation\\Renderer.h",
-              "ToolTip": "C:\\Users\\Cetus\\source\\repos\\8502_Tutorials\\CSC8502 2024\\9) Skeletal Animation\\Renderer.h",
-              "RelativeToolTip": "9) Skeletal Animation\\Renderer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-11-11T21:25:49.386Z",
+              "DocumentIndex": 0,
+              "Title": "Bird.mat",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Meshes\\Bird.mat",
+              "RelativeDocumentMoniker": "Meshes\\Bird.mat",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Meshes\\Bird.mat",
+              "RelativeToolTip": "Meshes\\Bird.mat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHMSURBVDhP1ZJNS9RRFMaf8WUd9RH6AC6CVu1q1SL6EH2KVn2ENhKBJZqZJVNmRVBa0gtZUVTQMokmSZ0cnZjRP3PnnPNrcf/jaC1b9cCBe\u002B7h8rycK/0LgMqF0ad4ILOQB\u002BpayCPKPhf8\u002BbKPIQ904thRBQhQIM0tfNLZUyMCRKCQNL/4UWdOjggqCpCE7i1\u002BUOX8xQXq2ztCkpBQyQhClOe/7ygJNfPwHe6\u002BV\u002BbO5N1XpOQUydktjLWtxJXqM7baxmbLqDeN918Kjp8\u002BxwBx0GBuEZKKDmp3Qh55ANL6tmu10VWjbZKkyvX7b6BMqSeLrDFnopwDRH8e2cr41E1pcn65L9\u002By5Im5lxQdp10Yv3aNlbUOY7NL1JvGxlZitZF48HantOC\u002Bx9515JlchNTcDW23Qo7K5EPfNl21ny6nki1crT5neHg4\u002B47eKvs2eudc\u002B2yAJqZnpbFbS5g7yZxOcpqtxPjtF7QKo9k2Gi3jc63D5Zkn/Ggkvm8mavXEndflFjxcQkpdVCRkMSAIBVKj5dpoutxDKH\u002ByrxumlXXrW7g0/Zgjhw/JzWTucncFA7Ju2ic/NDg4JLO8uh6uzVRVGZ16xOSN2QOD/wu/ARiP5TktSpAKAAAAAElFTkSuQmCC",
+              "WhenOpened": "2025-11-12T13:53:10.907Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Renderer.cpp",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
+              "RelativeDocumentMoniker": "Blank Project\\Renderer.cpp",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Blank Project\\Renderer.cpp",
+              "RelativeToolTip": "Blank Project\\Renderer.cpp",
+              "ViewState": "AgIAAF0CAAAAAAAAAAAlwHECAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-12T13:51:33.953Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TexturedFragment.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\TexturedFragment.glsl",
+              "RelativeDocumentMoniker": "Shaders\\TexturedFragment.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\TexturedFragment.glsl",
+              "RelativeToolTip": "Shaders\\TexturedFragment.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-12T00:09:41.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SkinningFragment.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningFragment.glsl",
+              "RelativeDocumentMoniker": "Shaders\\SkinningFragment.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningFragment.glsl",
+              "RelativeToolTip": "Shaders\\SkinningFragment.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-11T21:55:44.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SkinningVertex.glsl",
+              "DocumentMoniker": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl",
+              "RelativeDocumentMoniker": "Shaders\\SkinningVertex.glsl",
+              "ToolTip": "C:\\Users\\c1022792\\source\\repos\\8502_Tutorials\\CSC8502 2024\\Shaders\\SkinningVertex.glsl",
+              "RelativeToolTip": "Shaders\\SkinningVertex.glsl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-11-11T21:51:58.197Z"
             }
           ]
         }

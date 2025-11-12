@@ -30,8 +30,33 @@ Renderer::Renderer(Window& parent) : OGLRenderer(parent) {
 
     if (birdMesh && birdAnim && birdMaterial) {
         // Load bird textures (using castle texture as placeholder for now)
+        // Load bird textures from material file
         for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
-            birdTextures.emplace_back(castleTex);
+            const MeshMaterialEntry* matEntry = birdMaterial->GetMaterialForLayer(i);
+            if (!matEntry) {
+                std::cerr << "Warning: No material entry for bird submesh " << i << std::endl;
+                birdTextures.emplace_back(0); // Push placeholder
+                continue;
+            }
+
+            const std::string* filename = nullptr;
+            matEntry->GetEntry("Diffuse", &filename);
+            if (!filename) {
+                std::cerr << "Warning: No diffuse texture for bird submesh " << i << std::endl;
+                birdTextures.emplace_back(0);
+                continue;
+            }
+
+            std::string path = TEXTUREDIR + *filename;
+            GLuint texID = SOIL_load_OGL_texture(path.c_str(),
+                SOIL_LOAD_AUTO, SOIL_CREATE_NEW_ID,
+                SOIL_FLAG_MIPMAPS | SOIL_FLAG_INVERT_Y);
+
+            if (!texID) {
+                std::cerr << "Failed to load bird texture: " << path << std::endl;
+            }
+
+            birdTextures.emplace_back(texID);
         }
 
         birdCurrentFrame = 0;
@@ -604,9 +629,6 @@ void Renderer::FillBuffers() {
 
         // Draw each bird
         for (const auto& bird : birds) {
-            glActiveTexture(GL_TEXTURE0);
-            glBindTexture(GL_TEXTURE_2D, castleTex);
-
             // Calculate rotation to face direction of movement
             float facing = bird.angle + (PI / 2.0f);
 
@@ -616,7 +638,13 @@ void Renderer::FillBuffers() {
                 Matrix4::Scale(Vector3(100.0f, 100.0f, 100.0f));
 
             UpdateShaderMatrices();
-            birdMesh->Draw();
+
+            // Draw each submesh with its corresponding texture
+            for (int i = 0; i < birdMesh->GetSubMeshCount(); ++i) {
+                glActiveTexture(GL_TEXTURE0);
+                glBindTexture(GL_TEXTURE_2D, birdTextures[i]);
+                birdMesh->DrawSubMesh(i);
+            }
         }
     }
 
