@@ -1,12 +1,12 @@
 ﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (Blank Project.vcxproj).  This can lead to incorrect clean and rebuild behavior.
   CSC8502_RealTimeGraphicsDemo.cpp
   Renderer.cpp
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(105,59): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(105,50): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(105,40): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(106,54): warning C4305: 'argument': truncation from 'double' to 'const float'
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(119,20): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(117,38): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
-C:\Users\c1022792\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(553,49): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(105,51): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(105,42): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(105,32): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(106,46): warning C4305: 'argument': truncation from 'double' to 'const float'
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(119,20): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(117,38): warning C4244: 'argument': conversion from 'int' to 'const float', possible loss of data
+C:\Users\Cetus\source\repos\8502_Tutorials\CSC8502 2024\Blank Project\Renderer.cpp(554,49): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
   Generating Code...
-  BlankProject.vcxproj -> C:\Users\c1022792\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\CSC8502 Coursework - Real Time Graphics Demo.exe
+  BlankProject.vcxproj -> C:\Users\Cetus\Source\Repos\8502_Tutorials\CSC8502 2024\x64\Debug\CSC8502 Coursework - Real Time Graphics Demo.exe
