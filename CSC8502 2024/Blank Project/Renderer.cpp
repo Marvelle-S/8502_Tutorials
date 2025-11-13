@@ -355,6 +355,12 @@ void Renderer::UpdateScene(float dt) {
         camera->UpdateCamera(dt);
         camera2->UpdateCamera(dt);
     }
+
+    if (camera->ShouldTimeFlip()) {
+        TimeSkip(!timeskipActive);
+        camera->ResetTimeFlip();
+    }
+
     root->Update(dt);
 
     if (birdAnim) {

@@ -37,22 +37,27 @@ void Camera::UpdateCamera(float dt) {
         }
     }
     else {
-                if (trackPoints.size() >= 2) {
-                        CameraKeyframe start = trackPoints[currentTrackIndex];
+        if (trackPoints.size() >= 2) {
+            CameraKeyframe start = trackPoints[currentTrackIndex];
             CameraKeyframe end = trackPoints[(currentTrackIndex + 1) % trackPoints.size()];
 
-                        Vector3 segment = end.position - start.position;
+            Vector3 segment = end.position - start.position;
             float segmentLength = segment.Length();
 
-                        trackProgress += (trackSpeed * dt) / segmentLength;
+            trackProgress += (trackSpeed * 2 * dt) / segmentLength;
 
-                        if (trackProgress >= 1.0f) {
+            if (trackProgress >= 1.0f) {
                 trackProgress = 0.0f;
                 currentTrackIndex = (currentTrackIndex + 1) % trackPoints.size();
 
-                                start = trackPoints[currentTrackIndex];
+                
+                if (currentTrackIndex == 0) {
+                    timeFlip = true;
+                }
+
+                start = trackPoints[currentTrackIndex];
                 end = trackPoints[(currentTrackIndex + 1) % trackPoints.size()];
-				timeFlip = true;
+				
             }
 
                         position = start.position + (end.position - start.position) * trackProgress;
