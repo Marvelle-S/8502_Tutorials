@@ -44,6 +44,10 @@ public:
     void SetTrackPoints(const std::vector<CameraKeyframe>& points);
     void SetTrackSpeed(float speed) { trackSpeed = speed; }
     
+	bool blurring = false;
+    bool IsBlurring() const { return blurring; }
+    bool deblurring = false;
+    void SetDeblurring() { deblurring = !deblurring; }
     bool timeFlip = false;
     bool ShouldTimeFlip() const { return timeFlip; }
     void ResetTimeFlip() { timeFlip = false; }

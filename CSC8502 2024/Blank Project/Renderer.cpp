@@ -356,9 +356,20 @@ void Renderer::UpdateScene(float dt) {
         camera2->UpdateCamera(dt);
     }
 
+	
+    if (camera->IsBlurring()) {
+        POST_PASSES++;
+        if (POST_PASSES >= 51) {
+			POST_PASSES = 50;
+        }
+    }
+    
+
     if (camera->ShouldTimeFlip()) {
         TimeSkip(!timeskipActive);
         camera->ResetTimeFlip();
+		camera->SetDeblurring();
+		POST_PASSES = 0;
     }
 
     root->Update(dt);
@@ -707,7 +718,7 @@ void Renderer::PresentScene() {
 
 void Renderer::BlurControl(bool increase) {
     if (increase) {
-        if (POST_PASSES <= 9) {
+        if (POST_PASSES <= 30) {
             POST_PASSES++;
         }
     }

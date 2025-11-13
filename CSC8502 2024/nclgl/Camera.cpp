@@ -13,9 +13,11 @@ void Camera::UpdateCamera(float dt) {
         if (yaw < 0) yaw += 360.0f;
     if (yaw > 360.0f) yaw -= 360.0f;
         float speed = 30.0f * dt * 24.0;
+
     Matrix4 rotation = Matrix4::Rotation(yaw, Vector3(0, 1, 0));
     Vector3 forward = rotation * Vector3(0, 0, -1);
     Vector3 right = rotation * Vector3(1, 0, 0);
+
     if (freeMove) {
                 if (Window::GetKeyboard()->KeyDown(KEYBOARD_W)) {
             position += forward * speed;
@@ -46,45 +48,55 @@ void Camera::UpdateCamera(float dt) {
 
             trackProgress += (trackSpeed * 2 * dt) / segmentLength;
 
+            // Check if we're on the last segment (about to loop back)
+            int nextIndex = (currentTrackIndex + 1) % trackPoints.size();
+            bool isLastSegment = (nextIndex == 0);
+
+            if (isLastSegment && trackProgress >= 0.7f) {
+                blurring = true;
+            }
+
+
             if (trackProgress >= 1.0f) {
                 trackProgress = 0.0f;
                 currentTrackIndex = (currentTrackIndex + 1) % trackPoints.size();
 
-                
                 if (currentTrackIndex == 0) {
+					blurring = false;
                     timeFlip = true;
+					deblurring = true;
                 }
 
                 start = trackPoints[currentTrackIndex];
                 end = trackPoints[(currentTrackIndex + 1) % trackPoints.size()];
-				
             }
 
-                        position = start.position + (end.position - start.position) * trackProgress;
+            position = start.position + (end.position - start.position) * trackProgress;
 
-                                    float yawDiff = end.yaw - start.yaw;
+            float yawDiff = end.yaw - start.yaw;
             if (yawDiff > 180.0f) yawDiff -= 360.0f;
             if (yawDiff < -180.0f) yawDiff += 360.0f;
 
             pitch = start.pitch + (end.pitch - start.pitch) * trackProgress;
             yaw = start.yaw + yawDiff * trackProgress;
 
-                        if (yaw < 0) yaw += 360.0f;
+            if (yaw < 0) yaw += 360.0f;
             if (yaw > 360.0f) yaw -= 360.0f;
 
-                         float t = trackProgress * trackProgress * (3.0f - 2.0f * trackProgress);
-             position = start.position + (end.position - start.position) * t;
-             pitch = start.pitch + (end.pitch - start.pitch) * t;
-             yaw = start.yaw + yawDiff * t;
+            float t = trackProgress * trackProgress * (3.0f - 2.0f * trackProgress);
+            position = start.position + (end.position - start.position) * t;
+            pitch = start.pitch + (end.pitch - start.pitch) * t;
+            yaw = start.yaw + yawDiff * t;
         }
     }
 
         if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_1)) {
-        freeMove = !freeMove;
+			blurring = false;
+            freeMove = !freeMove;
     }
 
         if (Window::GetKeyboard()->KeyTriggered(KEYBOARD_P)) {
-        PrintCameraPosition();
+            PrintCameraPosition();
     }
 }
 
